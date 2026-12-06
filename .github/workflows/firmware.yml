@@ -1,0 +1,28 @@
+name: Firmware monitor
+
+on:
+  schedule:
+    # GitHub runs this schedule only from the repository's default branch.
+    - cron: "0 6 * * *"   # 06:00 UTC daily
+  workflow_dispatch: {}    # manual "Run workflow" button
+
+permissions:
+  contents: write          # lets the job commit data/firmware.json
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - run: python scripts/scrape.py
+      - name: Commit if changed
+        run: |
+          git config user.name  "firmware-bot"
+          git config user.email "firmware-bot@users.noreply.github.com"
+          git add data/firmware.json
+          git diff --cached --quiet || git commit -m "Firmware update $(date -u +%F)"
+          git push

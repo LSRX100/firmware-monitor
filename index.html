@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Daily firmware and known-issues monitor for Teams Rooms, Zoom Rooms and Logitech CollabOS.">
+  <title>Firmware monitor</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("firmware-monitor-theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+      } catch (err) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #e7e3d8;
+      --surface: #fbfaf6;
+      --ink: #1c1a17;
+      --muted: #5e594f;
+      --faint: #857e72;
+      --line: #d5cfc3;
+      --accent: #0d5c56;
+      --accent-ink: #f4fbfa;
+      --accent-soft: #e4f1ef;
+      --new: #7c3412;
+      --new-bg: #f6e2cf;
+      --warn: #6d3b1d;
+      --warn-bg: #f8efe6;
+      --warn-line: #e2c4a6;
+      --ok: #1d5c45;
+      --ok-bg: #e5f2eb;
+      --chip: #efeae0;
+      --shadow: 0 1px 0 rgba(28, 26, 23, 0.04);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101412;
+      --surface: #1a211e;
+      --ink: #ece8df;
+      --muted: #b7b1a4;
+      --faint: #8f897e;
+      --line: #313b36;
+      --accent: #8fd9d1;
+      --accent-ink: #10211f;
+      --accent-soft: #1b3330;
+      --new: #f3d2b0;
+      --new-bg: #3d2c1e;
+      --warn: #f0d3bc;
+      --warn-bg: #2a211b;
+      --warn-line: #6b4a32;
+      --ok: #b7e0cc;
+      --ok-bg: #1a3328;
+      --chip: #24302b;
+      --shadow: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #101412;
+        --surface: #1a211e;
+        --ink: #ece8df;
+        --muted: #b7b1a4;
+        --faint: #8f897e;
+        --line: #313b36;
+        --accent: #8fd9d1;
+        --accent-ink: #10211f;
+        --accent-soft: #1b3330;
+        --new: #f3d2b0;
+        --new-bg: #3d2c1e;
+        --warn: #f0d3bc;
+        --warn-bg: #2a211b;
+        --warn-line: #6b4a32;
+        --ok: #b7e0cc;
+        --ok-bg: #1a3328;
+        --chip: #24302b;
+        --shadow: none;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    body::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: var(--accent);
+    }
+    a { color: var(--accent); }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    button, input { font: inherit; color: inherit; }
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3rem;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      z-index: 2;
+    }
+    .skip:focus { top: 0.5rem; }
+    .wrap {
+      width: min(1080px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .wrap { padding: 1.25rem 0 1rem; }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .brand {
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+    }
+    .mark {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--serif);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      flex: none;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .lede {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      max-width: 40rem;
+    }
+    .updated {
+      margin: 0.75rem 0 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: flex-end;
+      align-items: center;
+      margin-left: auto;
+    }
+    .theme-btn, .refresh-btn {
+      border-radius: 999px;
+      padding: 0.4rem 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+    .refresh-btn {
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 650;
+    }
+    .refresh-btn:disabled { opacity: 0.65; cursor: progress; }
+    .refresh-status { margin: 0.45rem 0 0; }
+    .refresh-status.is-error { color: var(--warn); }
+    .refresh-status.is-ok { color: var(--ok); }
+    .refresh-status.is-progress { color: var(--muted); }
+    .refresh-alt { margin: 0.25rem 0 0; font-size: 0.92rem; }
+    .header-top { flex-wrap: wrap; }
+    nav.on-page {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.9rem;
+      margin-top: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    main .wrap { padding: 1.5rem 0 2.5rem; }
+    #load-state { color: var(--muted); }
+    #load-state.error { color: var(--warn); }
+
+    section { margin: 0 0 2.4rem; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .section-intro {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      max-width: 46rem;
+    }
+    .count {
+      color: var(--muted);
+      font-weight: 550;
+      font-size: 0.85rem;
+      margin-left: 0.45rem;
+      font-family: var(--sans);
+    }
+
+    .banner {
+      border: 1px solid var(--warn-line);
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      margin: 0 0 1rem;
+    }
+    .banner strong { display: block; }
+    .banner p { margin: 0.3rem 0 0; font-size: 0.92rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    @media (min-width: 800px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 1.05rem 1.1rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+    .card-top, .issue-head, .hist-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+    .card h3, .group-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .version {
+      font-family: var(--mono);
+      font-size: 1.28rem;
+      line-height: 1.3;
+      margin: 0.35rem 0 0;
+      overflow-wrap: anywhere;
+    }
+    .date, .meta, .first-seen { color: var(--muted); margin: 0.1rem 0 0.2rem; }
+    .kicker {
+      margin: 0.55rem 0 0.15rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 700;
+    }
+    ul.highlights, .history ul {
+      margin: 0.15rem 0 0.2rem;
+      padding-left: 1.1rem;
+    }
+    ul.highlights li, .history li { margin: 0.2rem 0; }
+    .links { margin: 0.55rem 0 0; }
+    .badge {
+      display: inline-block;
+      flex: none;
+      font-size: 0.68rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--new-bg);
+      color: var(--new);
+      border-radius: 999px;
+      padding: 0.16rem 0.48rem;
+    }
+    .text-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      margin-top: 0.25rem;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+    .inline-note {
+      margin: 0.35rem 0 0;
+      color: var(--warn);
+      font-size: 0.9rem;
+    }
+    .unpublished { color: var(--faint); font-style: italic; font-family: var(--sans); font-size: 1rem; }
+
+    details.history {
+      margin-top: 0.7rem;
+      border-top: 1px solid var(--line);
+      padding-top: 0.55rem;
+    }
+    details.history summary { cursor: pointer; font-weight: 650; }
+    details.history ol { margin: 0.45rem 0 0; padding-left: 1.15rem; }
+    details.history li { margin: 0.45rem 0 0.7rem; }
+    .hist-ver { font-family: var(--mono); font-size: 0.92rem; }
+    .hist-date { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    table.devices {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .devices th, .devices td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .devices tr:last-child td { border-bottom: 0; }
+    .devices th {
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      background: var(--accent-soft);
+    }
+    .devices td { overflow-wrap: anywhere; }
+    .ver-cell { font-family: var(--mono); font-size: 0.92rem; }
+    .ver-cell .badge { margin-left: 0.4rem; vertical-align: middle; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0 0 0.8rem;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .search {
+      flex: 1 1 16rem;
+      min-width: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+    }
+    .group { margin: 1.1rem 0 0.4rem; }
+    .group-title { margin-bottom: 0.2rem; }
+    .issue {
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .issue h3, .issue h4 {
+      font-family: var(--sans);
+      font-size: 1.02rem;
+      font-weight: 680;
+      line-height: 1.35;
+      margin: 0;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 0.12rem 0.45rem;
+      background: var(--chip);
+      color: var(--muted);
+    }
+    .chip-unresolved { background: var(--new-bg); color: var(--new); }
+    .chip-resolved { background: var(--ok-bg); color: var(--ok); }
+    .prose { margin: 0.35rem 0 0; }
+    .prose.clamp {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      overflow: hidden;
+    }
+    .workaround {
+      margin-top: 0.45rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--bg);
+      border-radius: 8px;
+    }
+    .workaround .kicker { margin-top: 0; }
+    .empty {
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 0.8rem 0.9rem;
+    }
+    .result-count { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.4rem; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    dialog {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 1.15rem 1.2rem 1rem;
+      max-width: 32rem;
+      width: calc(100% - 2rem);
+    }
+    dialog::backdrop { background: rgba(16, 20, 18, 0.48); }
+    dialog h2 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      margin: 0 0 0.35rem;
+    }
+    dialog p { margin: 0.45rem 0; }
+    .token-label { display: block; font-weight: 650; margin-top: 0.7rem; }
+    #token-input {
+      display: block;
+      width: 100%;
+      margin-top: 0.35rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+    }
+    .dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+    }
+
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .site-footer .wrap { padding: 1.4rem 0 2rem; }
+    .site-footer h2 {
+      font-size: 1rem;
+      font-family: var(--sans);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .site-footer ul { margin: 0.3rem 0 0; padding-left: 1.15rem; }
+    .site-footer li { margin: 0.2rem 0; }
+
+    @media (max-width: 700px) {
+      .devices thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      table.devices, table.devices tbody, table.devices tr, table.devices td {
+        display: block;
+        width: 100%;
+      }
+      .panel { background: transparent; border: 0; overflow: visible; box-shadow: none; }
+      table.devices tr {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin-bottom: 0.7rem;
+        padding: 0.35rem 0;
+      }
+      table.devices td {
+        border: 0;
+        display: grid;
+        grid-template-columns: 6.5rem 1fr;
+        gap: 0.45rem;
+        align-items: start;
+        padding: 0.35rem 0.75rem;
+      }
+      table.devices td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        font-weight: 700;
+        padding-top: 0.15rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      body::before, .theme-btn, .refresh-btn, .refresh-status, .refresh-alt, dialog, .skip, nav.on-page, .text-btn, .toolbar { display: none !important; }
+      body, .site-header, .site-footer, .card, .panel, .workaround { background: #fff; color: #000; }
+      .card, .issue, table.devices tr { break-inside: avoid; }
+      a { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-top">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">FM</div>
+          <div>
+            <h1>Firmware monitor</h1>
+            <p class="lede">Latest Teams Rooms, Zoom Rooms and Logitech CollabOS versions, plus known issues from Logitech and Microsoft.</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="refresh-btn" id="refresh-now">Refresh now</button>
+          <button type="button" class="theme-btn" id="forget-token" hidden>Forget token</button>
+          <button type="button" class="theme-btn" id="theme-toggle">Theme: system</button>
+        </div>
+      </div>
+      <p class="updated" id="updated">Last updated —</p>
+      <p class="refresh-status" id="refresh-status" role="status"></p>
+      <p class="refresh-alt"><a href="https://github.com/luca-simoneruspantini/firmware-monitor/actions/workflows/firmware.yml">Run on GitHub instead</a></p>
+      <nav class="on-page" aria-label="On this page">
+        <a href="#releases">Releases</a>
+        <a href="#collabos">CollabOS</a>
+        <a href="#logitech-issues">Logitech known issues</a>
+        <a href="#microsoft-issues">Microsoft known issues</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <p id="load-state">Loading the latest snapshot…</p>
+      <div id="app" hidden></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="https://github.com/luca-simoneruspantini/firmware-monitor">Firmware monitor on GitHub</a></p>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Windows">Teams Rooms on Windows release notes</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Android">Teams Rooms on Android release notes</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoftteams/devices/devices-release-notes?tabs=panels">Teams panels release notes</a></li>
+        <li><a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0063542">Zoom Rooms release notes</a></li>
+        <li><a href="https://hub.sync.logitech.com/collabos">Logitech CollabOS</a></li>
+        <li><a href="https://hub.sync.logitech.com/known-issues">Logitech known issues</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues">Microsoft Teams devices known issues</a></li>
+      </ul>
+    </div>
+  </footer>
+  <dialog id="token-dialog" aria-labelledby="token-dialog-title">
+    <form id="token-form" method="dialog">
+      <h2 id="token-dialog-title">GitHub token</h2>
+      <p>A fine-grained personal access token lets this browser start a refresh. Scope it to only this repository, with Actions read and write permission, and give it an expiry.</p>
+      <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a token on GitHub</a></p>
+      <p id="token-dialog-note" class="inline-note" hidden></p>
+      <label class="token-label" for="token-input">Personal access token</label>
+      <input id="token-input" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" required>
+      <div class="dialog-actions">
+        <button type="submit" class="refresh-btn">Save and refresh</button>
+        <button type="button" class="theme-btn" id="token-cancel">Cancel</button>
+        <button type="button" class="theme-btn" id="token-forget" hidden>Forget token</button>
+      </div>
+    </form>
+  </dialog>
+  <noscript>
+    <div class="wrap">
+      <p>This dashboard needs JavaScript to read <code>data/firmware.json</code> and draw the release cards.</p>
+    </div>
+  </noscript>
+  <script>
+    (function () {
+      var RAW = "https://raw.githubusercontent.com/luca-simoneruspantini/firmware-monitor/main/data/firmware.json";
+      var THEME_KEY = "firmware-monitor-theme";
+      var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+      var themeBtn = document.getElementById("theme-toggle");
+      var themeOrder = ["system", "light", "dark"];
+
+      function currentTheme() {
+        var set = document.documentElement.getAttribute("data-theme");
+        return set === "light" || set === "dark" ? set : "system";
+      }
+
+      function applyTheme(theme) {
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.setAttribute("data-theme", theme);
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          theme = "system";
+        }
+        try {
+          if (theme === "system") localStorage.removeItem(THEME_KEY);
+          else localStorage.setItem(THEME_KEY, theme);
+        } catch (err) {}
+        var labels = { system: "Theme: system", light: "Theme: light", dark: "Theme: dark" };
+        themeBtn.textContent = labels[theme];
+        themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      }
+
+      applyTheme(currentTheme());
+      themeBtn.addEventListener("click", function () {
+        var next = themeOrder[(themeOrder.indexOf(currentTheme()) + 1) % themeOrder.length];
+        applyTheme(next);
+      });
+
+      function h(tag, props) {
+        var node = document.createElement(tag);
+        var children = Array.prototype.slice.call(arguments, 2);
+        if (props) {
+          Object.keys(props).forEach(function (key) {
+            var value = props[key];
+            if (value == null || value === false) return;
+            if (key === "class") node.className = value;
+            else node.setAttribute(key, value === true ? "" : String(value));
+          });
+        }
+        children.flat().forEach(function (child) {
+          if (child == null || child === false) return;
+          node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+        });
+        return node;
+      }
+
+      function ext(href, text) {
+        return h("a", { href: href, target: "_blank", rel: "noopener noreferrer" }, text);
+      }
+
+      function formatDate(value) {
+        if (!value) return "Date not listed";
+        var full = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+        if (full) {
+          var month = MONTHS[Number(full[2]) - 1];
+          if (!month) return value;
+          return Number(full[3]) + " " + month + " " + full[1];
+        }
+        var monthOnly = /^(\d{4})-(\d{2})$/.exec(value);
+        if (monthOnly) {
+          var name = MONTHS[Number(monthOnly[2]) - 1];
+          if (!name) return value;
+          return name + " " + monthOnly[1];
+        }
+        return value;
+      }
+
+      function formatUpdated(iso) {
+        if (!iso) return "Last updated time was not recorded";
+        var date = new Date(iso);
+        if (Number.isNaN(date.getTime())) return "Last updated " + iso;
+        var formatted = new Intl.DateTimeFormat("en-IE", {
+          timeZone: "Europe/Dublin",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23",
+          timeZoneName: "short"
+        }).format(date);
+        return "Last updated " + formatted + " (Europe/Dublin)";
+      }
+
+      function badge() {
+        return h("span", { class: "badge" }, "New");
+      }
+
+      function banner(detail) {
+        return h(
+          "div",
+          { class: "banner", role: "status" },
+          h("strong", null, "This source failed on the last run. Showing the last successful snapshot."),
+          detail ? h("p", null, detail) : null
+        );
+      }
+
+      function highlights(items) {
+        var all = items || [];
+        if (!all.length) return h("p", { class: "date" }, "No highlights listed.");
+        var block = h("div");
+        block.append(h("p", { class: "kicker" }, "Highlights"));
+        block.append(h("ul", { class: "highlights" }, all.slice(0, 4).map(function (text) {
+          return h("li", null, text);
+        })));
+        if (all.length > 4) {
+          var extra = h("ul", { class: "highlights", hidden: true }, all.slice(4).map(function (text) {
+            return h("li", null, text);
+          }));
+          var button = h("button", { type: "button", class: "text-btn" }, "Show all highlights");
+          var open = false;
+          button.addEventListener("click", function () {
+            open = !open;
+            extra.hidden = !open;
+            button.textContent = open ? "Show fewer highlights" : "Show all highlights";
+          });
+          block.append(extra, button);
+        }
+        return block;
+      }
+
+      function historyBlock(release) {
+        var items = (release.history || []).filter(function (item, index) {
+          if (!item || (!item.version && !item.released)) return false;
+          if (index === 0 && item.version && item.version === release.version) return false;
+          return true;
+        });
+        if (!items.length) return null;
+        return h(
+          "details",
+          { class: "history" },
+          h("summary", null, "Recent history", h("span", { class: "count" }, String(items.length))),
+          h("ol", null, items.map(function (item) {
+            var notes = (item.highlights || []).slice(0, 3);
+            return h(
+              "li",
+              null,
+              h(
+                "div",
+                { class: "hist-top" },
+                item.version ? h("span", { class: "hist-ver" }, item.version) : null,
+                item.released ? h("span", { class: "hist-date" }, formatDate(item.released)) : null
+              ),
+              notes.length ? h("ul", null, notes.map(function (text) { return h("li", null, text); })) : null
+            );
+          }))
+        );
+      }
+
+      function releaseCard(release) {
+        var version = release.version
+          ? h("p", { class: "version" }, release.version)
+          : h("p", { class: "version unpublished" }, "Not yet published");
+        return h(
+          "article",
+          { class: "card" },
+          h(
+            "div",
+            { class: "card-top" },
+            h("h3", null, release.name || release.id || "Release"),
+            release.is_new ? badge() : null
+          ),
+          version,
+          h("p", { class: "date" }, formatDate(release.released)),
+          release.is_new && release.first_seen ? h("p", { class: "first-seen" }, "First recorded " + formatDate(release.first_seen)) : null,
+          release.error ? h("p", { class: "inline-note" }, "Last run failed for this product. Showing the last recorded version.") : null,
+          highlights(release.highlights),
+          release.source ? h("p", { class: "links" }, ext(release.source, "Release notes")) : null,
+          historyBlock(release)
+        );
+      }
+
+      function releasesSection(releases, error) {
+        return h(
+          "section",
+          { id: "releases", "aria-labelledby": "releases-title" },
+          h("div", { class: "section-head" }, h("h2", { id: "releases-title" }, "Releases", h("span", { class: "count" }, String(releases.length)))),
+          h("p", { class: "section-intro" }, "Latest app versions for Teams Rooms on Windows, Teams Rooms on Android, Teams panels and Zoom Rooms."),
+          error ? banner(error) : null,
+          releases.length
+            ? h("div", { class: "cards" }, releases.map(releaseCard))
+            : h("p", { class: "empty" }, "No releases were recorded.")
+        );
+      }
+
+      function collabosSection(rows, error) {
+        var showBanner = logitechApplies(error, "collabos");
+        var body;
+        if (!rows.length) {
+          body = h("p", { class: "empty" }, "No CollabOS devices were recorded.");
+        } else {
+          body = h("div", { class: "panel" }, h(
+            "table",
+            { class: "devices" },
+            h("caption", { class: "visually-hidden" }, "Latest CollabOS version for each device"),
+            h("thead", null, h("tr", null, ["Device", "Version", "Released", "Notes"].map(function (label) {
+              return h("th", { scope: "col" }, label);
+            }))),
+            h("tbody", null, rows.map(function (row) {
+              var versionBits = [];
+              if (row.version) {
+                versionBits.push(document.createTextNode(row.version));
+                if (row.is_new) versionBits.push(badge());
+              } else {
+                versionBits.push(h("span", { class: "unpublished" }, "not yet published"));
+              }
+              var versionCell = h("td", { class: "ver-cell", "data-label": "Version" }, versionBits);
+              if (row.error) {
+                versionCell.append(h("p", { class: "inline-note" }, "Last run failed for this device. Showing the last recorded value."));
+              }
+              var name = row.device_url ? ext(row.device_url, row.device || row.id || "Device") : (row.device || row.id || "Device");
+              var notes = row.notes_url ? ext(row.notes_url, "Release notes") : "—";
+              return h("tr", null,
+                h("td", { "data-label": "Device" }, name),
+                versionCell,
+                h("td", { "data-label": "Released" }, row.released ? formatDate(row.released) : "—"),
+                h("td", { "data-label": "Notes" }, notes)
+              );
+            }))
+          ));
+        }
+        return h(
+          "section",
+          { id: "collabos", "aria-labelledby": "collabos-title" },
+          h("div", { class: "section-head" }, h("h2", { id: "collabos-title" }, "CollabOS", h("span", { class: "count" }, String(rows.length) + " devices"))),
+          h("p", { class: "section-intro" }, "Latest CollabOS release published for each device on the Logitech hub. A device with no version post is marked as not yet published."),
+          showBanner ? banner(error) : null,
+          body
+        );
+      }
+
+      function logitechApplies(error, part) {
+        if (!error) return false;
+        var lower = String(error).toLowerCase();
+        var mentionsCollab = lower.indexOf("collabos") !== -1;
+        var mentionsIssues = lower.indexOf("known issues") !== -1;
+        if (!mentionsCollab && !mentionsIssues) return true;
+        return part === "collabos" ? mentionsCollab : mentionsIssues;
+      }
+
+      function statusRank(status) {
+        var value = String(status || "").toLowerCase();
+        if (value === "unresolved") return 0;
+        if (value === "resolved") return 1;
+        return 2;
+      }
+
+      function haystack(issue) {
+        return [issue.title, issue.product, issue.platform, issue.description, issue.workaround, issue.status, issue.issue_number, issue.released]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+      }
+
+      function chip(status) {
+        if (!status) return null;
+        var key = String(status).toLowerCase();
+        var kind = key === "resolved" || key === "unresolved" ? key : "other";
+        return h("span", { class: "chip chip-" + kind }, status);
+      }
+
+      function clamped(text) {
+        if (!text) return null;
+        var paragraph = h("p", { class: text.length > 320 ? "prose clamp" : "prose" }, text);
+        var wrap = h("div", null, paragraph);
+        if (text.length > 320) {
+          var button = h("button", { type: "button", class: "text-btn" }, "Show more");
+          button.addEventListener("click", function () {
+            var nowClamped = paragraph.classList.toggle("clamp");
+            button.textContent = nowClamped ? "Show more" : "Show less";
+          });
+          wrap.append(button);
+        }
+        return wrap;
+      }
+
+      function issueArticle(issue, titleTag) {
+        var meta = [];
+        if (issue.product && issue.product !== issue.platform) meta.push(issue.product);
+        if (issue.platform && issue.product !== issue.platform) meta.push(issue.platform);
+        if (issue.issue_number) meta.push(issue.issue_number);
+        if (issue.released) meta.push(formatDate(issue.released));
+        var metaNode = null;
+        if (meta.length) {
+          metaNode = h("p", { class: "meta" });
+          meta.forEach(function (part, index) {
+            if (index) metaNode.append(h("span", { "aria-hidden": "true" }, " · "));
+            metaNode.append(document.createTextNode(part));
+          });
+        }
+        return h(
+          "article",
+          { class: "issue" },
+          h("div", { class: "issue-head" }, h(titleTag, null, issue.title || "Untitled issue"), issue.is_new ? badge() : null),
+          h("div", { class: "chips" }, chip(issue.status)),
+          metaNode,
+          issue.is_new && issue.first_seen ? h("p", { class: "first-seen" }, "First recorded " + formatDate(issue.first_seen)) : null,
+          issue.description ? clamped(issue.description) : null,
+          issue.workaround ? h("div", { class: "workaround" }, h("p", { class: "kicker" }, "Workaround"), clamped(issue.workaround)) : null,
+          issue.source ? h("p", { class: "links" }, ext(issue.source, "View source")) : null
+        );
+      }
+
+      function emptyNote(text) {
+        return h("p", { class: "empty" }, text);
+      }
+
+      function logiSection(issues, error) {
+        var query = "";
+        var filter = "all";
+        var list = h("div");
+        var summary = h("p", { class: "result-count" });
+        var buttons = {};
+
+        function counts() {
+          return {
+            unresolved: issues.filter(function (item) { return String(item.status || "").toLowerCase() === "unresolved"; }).length,
+            resolved: issues.filter(function (item) { return String(item.status || "").toLowerCase() === "resolved"; }).length,
+            all: issues.length
+          };
+        }
+
+        function paintButtons() {
+          var tally = counts();
+          buttons.unresolved.textContent = "Unresolved (" + tally.unresolved + ")";
+          buttons.resolved.textContent = "Resolved (" + tally.resolved + ")";
+          buttons.all.textContent = "All (" + tally.all + ")";
+          Object.keys(buttons).forEach(function (key) {
+            buttons[key].setAttribute("aria-pressed", key === filter ? "true" : "false");
+          });
+        }
+
+        function renderList() {
+          var needle = query.trim().toLowerCase();
+          var matched = issues.filter(function (item) {
+            var status = String(item.status || "").toLowerCase();
+            if (filter !== "all" && status !== filter) return false;
+            if (needle && haystack(item).indexOf(needle) === -1) return false;
+            return true;
+          });
+          matched.sort(function (a, b) {
+            var rank = statusRank(a.status) - statusRank(b.status);
+            if (rank !== 0) return rank;
+            return (b.is_new === true) - (a.is_new === true);
+          });
+          var unresolved = matched.filter(function (item) { return statusRank(item.status) === 0; }).length;
+          if (filter === "all") {
+            summary.textContent = matched.length + " issues, unresolved first (" + unresolved + " unresolved).";
+          } else if (filter === "unresolved") {
+            summary.textContent = matched.length + " unresolved issues.";
+          } else {
+            summary.textContent = matched.length + " resolved issues.";
+          }
+          if (!matched.length) {
+            list.replaceChildren(emptyNote(needle ? "No issues match that search." : "No issues in this view."));
+            return;
+          }
+          list.replaceChildren.apply(list, matched.map(function (item) {
+            return issueArticle(item, "h3");
+          }));
+        }
+
+        function makeFilter(key, label) {
+          var button = h("button", { type: "button", class: "filter-btn" }, label);
+          button.addEventListener("click", function () {
+            filter = key;
+            paintButtons();
+            renderList();
+          });
+          buttons[key] = button;
+          return button;
+        }
+
+        var search = h("input", {
+          class: "search",
+          type: "search",
+          placeholder: "Search Logitech issues",
+          "aria-label": "Search Logitech known issues"
+        });
+        search.addEventListener("input", function () {
+          query = search.value;
+          renderList();
+        });
+
+        var section = h(
+          "section",
+          { id: "logitech-issues", "aria-labelledby": "logi-title" },
+          h("div", { class: "section-head" }, h("h2", { id: "logi-title" }, "Logitech known issues")),
+          h("p", { class: "section-intro" }, "Issues from the Logitech CollabOS hub. Choose unresolved or resolved, or show both with unresolved issues first."),
+          logitechApplies(error, "issues") ? banner(error) : null,
+          h("div", { class: "toolbar" },
+            h("div", { class: "filters", role: "group", "aria-label": "Filter Logitech issues by status" },
+              makeFilter("unresolved", "Unresolved"),
+              makeFilter("resolved", "Resolved"),
+              makeFilter("all", "All")
+            ),
+            search
+          ),
+          summary,
+          list
+        );
+        paintButtons();
+        renderList();
+        return section;
+      }
+
+      function msSection(issues, error) {
+        var query = "";
+        var list = h("div");
+        var summary = h("p", { class: "result-count" });
+        var search = h("input", {
+          class: "search",
+          type: "search",
+          placeholder: "Search Microsoft issues",
+          "aria-label": "Search Microsoft known issues"
+        });
+
+        function renderList() {
+          var needle = query.trim().toLowerCase();
+          var matched = issues.filter(function (item) {
+            return !needle || haystack(item).indexOf(needle) !== -1;
+          });
+          summary.textContent = matched.length + (matched.length === 1 ? " issue." : " issues.");
+          if (!matched.length) {
+            list.replaceChildren(emptyNote(needle ? "No issues match that search." : "No Microsoft issues were recorded."));
+            return;
+          }
+          var groups = new Map();
+          matched.forEach(function (item) {
+            var key = item.platform || item.product || "Other";
+            if (!groups.has(key)) groups.set(key, []);
+            groups.get(key).push(item);
+          });
+          var blocks = [];
+          groups.forEach(function (group, name) {
+            group.sort(function (a, b) { return (b.is_new === true) - (a.is_new === true); });
+            blocks.push(h(
+              "div",
+              { class: "group" },
+              h("h3", { class: "group-title" }, name, h("span", { class: "count" }, String(group.length))),
+              group.map(function (item) { return issueArticle(item, "h4"); })
+            ));
+          });
+          list.replaceChildren.apply(list, blocks);
+        }
+
+        search.addEventListener("input", function () {
+          query = search.value;
+          renderList();
+        });
+
+        var section = h(
+          "section",
+          { id: "microsoft-issues", "aria-labelledby": "ms-title" },
+          h("div", { class: "section-head" }, h("h2", { id: "ms-title" }, "Microsoft known issues")),
+          h("p", { class: "section-intro" }, "Known issues from Microsoft Learn, grouped by platform."),
+          error ? banner(error) : null,
+          h("div", { class: "toolbar" }, search),
+          summary,
+          list
+        );
+        renderList();
+        return section;
+      }
+
+      function render(data) {
+        var releases = data.releases || [];
+        var collabos = data.collabos || [];
+        var known = data.known_issues || {};
+        var errors = data.errors || {};
+        document.getElementById("updated").textContent = formatUpdated(data.generated_at);
+        var app = document.getElementById("app");
+        app.hidden = false;
+        document.getElementById("load-state").hidden = true;
+        app.replaceChildren(
+          releasesSection(releases, errors.releases || null),
+          collabosSection(collabos, errors.logitech || null),
+          logiSection(known.logitech || [], errors.logitech || null),
+          msSection(known.microsoft || [], errors.microsoft_known_issues || null)
+        );
+      }
+
+      function fail(message) {
+        var node = document.getElementById("load-state");
+        node.className = "error";
+        node.hidden = false;
+        node.textContent = message;
+      }
+
+      function fetchJson(url) {
+        return fetch(url, { cache: "no-cache" }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        });
+      }
+
+      function load() {
+        return fetchJson("data/firmware.json").catch(function (err) {
+          if (location.protocol === "file:") return fetchJson(RAW);
+          throw err;
+        });
+      }
+
+      var TOKEN_KEY = "firmware-monitor-github-token";
+      var DISPATCH_URL = "https://api.github.com/repos/luca-simoneruspantini/firmware-monitor/actions/workflows/firmware.yml/dispatches";
+      var RUNS_URL = "https://api.github.com/repos/luca-simoneruspantini/firmware-monitor/actions/workflows/firmware.yml/runs?event=workflow_dispatch&per_page=5";
+      var ACTIONS_URL = "https://github.com/luca-simoneruspantini/firmware-monitor/actions/workflows/firmware.yml";
+      var refreshBusy = false;
+      var refreshGeneration = 0;
+      var pollTimer = null;
+
+      function readToken() {
+        try {
+          var value = localStorage.getItem(TOKEN_KEY) || "";
+          return value.trim();
+        } catch (err) {
+          return "";
+        }
+      }
+
+      function writeToken(value) {
+        var trimmed = String(value || "").trim();
+        if (!trimmed) return;
+        try {
+          localStorage.setItem(TOKEN_KEY, trimmed);
+        } catch (err) {}
+      }
+
+      function stopPoll() {
+        if (pollTimer) {
+          clearTimeout(pollTimer);
+          pollTimer = null;
+        }
+      }
+
+      function finishBusy() {
+        refreshBusy = false;
+        var button = document.getElementById("refresh-now");
+        if (button) button.disabled = false;
+      }
+
+      function syncForgetButtons() {
+        var has = !!readToken();
+        document.getElementById("forget-token").hidden = !has;
+        document.getElementById("token-forget").hidden = !has;
+      }
+
+      function forgetToken() {
+        refreshGeneration += 1;
+        stopPoll();
+        try { localStorage.removeItem(TOKEN_KEY); } catch (err) {}
+        var input = document.getElementById("token-input");
+        if (input) input.value = "";
+        syncForgetButtons();
+        finishBusy();
+        setRefreshStatus("", "Token forgotten on this browser.");
+      }
+
+      function setRefreshStatus(kind, content) {
+        var node = document.getElementById("refresh-status");
+        node.className = "refresh-status" + (kind ? " is-" + kind : "");
+        node.replaceChildren();
+        if (content == null || content === "") return;
+        node.append(content instanceof Node ? content : document.createTextNode(String(content)));
+      }
+
+      function statusWithLink(text, url, linkText) {
+        var span = document.createElement("span");
+        span.append(document.createTextNode(text + " "));
+        var link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = linkText;
+        span.append(link, document.createTextNode("."));
+        return span;
+      }
+
+      function githubHeaders(token) {
+        return {
+          Accept: "application/vnd.github+json",
+          Authorization: "Bearer " + token,
+          "X-GitHub-Api-Version": "2022-11-28"
+        };
+      }
+
+      function clearTokenField() {
+        var input = document.getElementById("token-input");
+        if (input) input.value = "";
+      }
+
+      function openTokenDialog(note) {
+        var dialog = document.getElementById("token-dialog");
+        var noteNode = document.getElementById("token-dialog-note");
+        clearTokenField();
+        if (note) {
+          noteNode.hidden = false;
+          noteNode.textContent = note;
+        } else {
+          noteNode.hidden = true;
+          noteNode.textContent = "";
+        }
+        syncForgetButtons();
+        if (!dialog.open) {
+          if (typeof dialog.showModal === "function") dialog.showModal();
+          else dialog.setAttribute("open", "");
+        }
+        document.getElementById("token-input").focus();
+      }
+
+      function tokenRejected(status) {
+        finishBusy();
+        stopPoll();
+        setRefreshStatus("error", "The token was rejected (HTTP " + status + "). It may be invalid, expired, or missing Actions access to this repository.");
+        openTokenDialog("That token was rejected. Paste a replacement, or forget the saved token.");
+      }
+
+      function reloadFresh() {
+        var bust = "?t=" + Date.now();
+        return fetchJson(RAW + bust).catch(function () {
+          return fetchJson("data/firmware.json" + bust);
+        }).then(render);
+      }
+
+      function pollRun(token, startedAt, generation) {
+        if (generation !== refreshGeneration) return;
+        fetch(RUNS_URL, { headers: githubHeaders(token), cache: "no-store" }).then(function (res) {
+          if (generation !== refreshGeneration) return null;
+          if (res.status === 401 || res.status === 403) {
+            tokenRejected(res.status);
+            return null;
+          }
+          if (!res.ok) throw new Error("status");
+          return res.json();
+        }).then(function (data) {
+          if (!data || generation !== refreshGeneration) return;
+          var runs = data.workflow_runs || [];
+          var run = null;
+          for (var i = 0; i < runs.length; i++) {
+            var created = new Date(runs[i].created_at).getTime();
+            if (!Number.isNaN(created) && created >= startedAt - 20000) {
+              run = runs[i];
+              break;
+            }
+          }
+          if (!run) {
+            if (Date.now() - startedAt > 3 * 60 * 1000) {
+              finishBusy();
+              setRefreshStatus("error", statusWithLink("The workflow run did not appear", ACTIONS_URL, "Open the workflow"));
+              return;
+            }
+            setRefreshStatus("progress", "Refresh started…");
+            pollTimer = setTimeout(function () { pollRun(token, startedAt, generation); }, 10000);
+            return;
+          }
+          var runUrl = run.html_url || ACTIONS_URL;
+          if (run.status !== "completed") {
+            if (Date.now() - startedAt > 20 * 60 * 1000) {
+              finishBusy();
+              setRefreshStatus("error", statusWithLink("The refresh is still running", runUrl, "View the run"));
+              return;
+            }
+            var label = run.status === "queued" ? "Refresh queued…" : "Refresh in progress…";
+            setRefreshStatus("progress", statusWithLink(label, runUrl, "View the run"));
+            pollTimer = setTimeout(function () { pollRun(token, startedAt, generation); }, 10000);
+            return;
+          }
+          finishBusy();
+          if (run.conclusion === "success") {
+            setRefreshStatus("progress", "Refresh finished. Loading the new snapshot…");
+            reloadFresh().then(function () {
+              setRefreshStatus("ok", statusWithLink("Refresh finished", runUrl, "View the run"));
+            }).catch(function () {
+              setRefreshStatus("error", statusWithLink("The workflow finished, but the new snapshot is not available yet. GitHub Pages can take about a minute", runUrl, "View the run"));
+            });
+            return;
+          }
+          var why = run.conclusion === "cancelled" ? "The refresh was cancelled" : "The refresh failed";
+          setRefreshStatus("error", statusWithLink(why, runUrl, "View the run"));
+        }).catch(function () {
+          if (generation !== refreshGeneration) return;
+          if (Date.now() - startedAt > 20 * 60 * 1000) {
+            finishBusy();
+            setRefreshStatus("error", statusWithLink("Lost contact with GitHub while waiting", ACTIONS_URL, "Open the workflow"));
+            return;
+          }
+          setRefreshStatus("progress", "Refresh started… Trying again shortly.");
+          pollTimer = setTimeout(function () { pollRun(token, startedAt, generation); }, 10000);
+        });
+      }
+
+      function startRefresh() {
+        var token = readToken();
+        if (!token) {
+          openTokenDialog("");
+          return;
+        }
+        if (refreshBusy) return;
+        refreshBusy = true;
+        refreshGeneration += 1;
+        var generation = refreshGeneration;
+        stopPoll();
+        document.getElementById("refresh-now").disabled = true;
+        setRefreshStatus("progress", "Refresh started…");
+        var startedAt = Date.now();
+        fetch(DISPATCH_URL, {
+          method: "POST",
+          headers: Object.assign({ "Content-Type": "application/json" }, githubHeaders(token)),
+          body: JSON.stringify({ ref: "main" })
+        }).then(function (res) {
+          if (generation !== refreshGeneration) return;
+          if (res.status === 401 || res.status === 403) {
+            tokenRejected(res.status);
+            return;
+          }
+          if (res.status !== 204 && !res.ok) throw new Error("status");
+          setRefreshStatus("progress", "Refresh started…");
+          pollTimer = setTimeout(function () { pollRun(token, startedAt, generation); }, 10000);
+        }).catch(function () {
+          if (generation !== refreshGeneration) return;
+          finishBusy();
+          setRefreshStatus("error", statusWithLink("The refresh could not be started", ACTIONS_URL, "Run on GitHub instead"));
+        });
+      }
+
+      document.getElementById("refresh-now").addEventListener("click", startRefresh);
+      document.getElementById("forget-token").addEventListener("click", forgetToken);
+      document.getElementById("token-forget").addEventListener("click", function () {
+        forgetToken();
+        var dialog = document.getElementById("token-dialog");
+        if (dialog.open && typeof dialog.close === "function") dialog.close();
+      });
+      document.getElementById("token-cancel").addEventListener("click", function () {
+        clearTokenField();
+        var dialog = document.getElementById("token-dialog");
+        if (typeof dialog.close === "function") dialog.close();
+        else dialog.removeAttribute("open");
+      });
+      document.getElementById("token-form").addEventListener("submit", function () {
+        var input = document.getElementById("token-input");
+        var value = input.value;
+        input.value = "";
+        if (!String(value || "").trim()) return;
+        writeToken(value);
+        value = "";
+        syncForgetButtons();
+        startRefresh();
+      });
+      document.getElementById("token-dialog").addEventListener("close", clearTokenField);
+      syncForgetButtons();
+
+      load().then(render).catch(function () {
+        fail("The snapshot could not be loaded. From a local file, the page reads the published copy on GitHub. Over HTTP it reads data/firmware.json next to this page.");
+      });
+    })();
+  </script>
+</body>
+</html>
