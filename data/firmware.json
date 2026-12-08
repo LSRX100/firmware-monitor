@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T18:34:07+00:00",
+  "generated_at": "2026-12-08T17:44:06+00:00",
   "releases": [
     {
       "id": "mtr-windows",
@@ -195,13 +195,19 @@
     {
       "id": "teams-panels",
       "name": "Teams panels",
-      "version": "1449/1.0.97.2026369007",
-      "released": "2026-10",
+      "version": "1449/1.0.97.2026382710",
+      "released": "2026-12-07",
       "highlights": [
-        "Hide the organizer’s name in the calendar view . Admins can now decide whether the organizer’s name will appear in the calendar. They can toggle the “Show organizer name” setting On or Off in the Pro Management portal or on their local device settings. Depending on the selection, the organizer’s name will either be displayed or hidden in the calendar view. This feature is available with Teams Rooms Pro and Teams Shared Space licenses.",
-        "App includes multiple bug fixes and improvements, select ones impacting user experience are: Fixed an issue where device configuration settings could be lost. Settings are now preserved for the same user account after sign-out, device reset, or reprovisioning."
+        "Includes security and reliability fixes."
       ],
       "history": [
+        {
+          "version": "1449/1.0.97.2026382710",
+          "released": "2026-12-07",
+          "highlights": [
+            "Includes security and reliability fixes."
+          ]
+        },
         {
           "version": "1449/1.0.97.2026369007",
           "released": "2026-10",
@@ -254,19 +260,12 @@
           "highlights": [
             "Fixes and improvements around sign in, enrollment, room release, and UI."
           ]
-        },
-        {
-          "version": "1449/1.0.97.2025120101",
-          "released": "2025-09",
-          "highlights": [
-            "Fixes for AOSP and calendar."
-          ]
         }
       ],
       "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/devices-release-notes?tabs=panels",
       "error": null,
-      "is_new": false,
-      "first_seen": "2026-12-06"
+      "is_new": true,
+      "first_seen": "2026-12-08"
     },
     {
       "id": "zoom-rooms",
