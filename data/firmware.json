@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T17:44:06+00:00",
+  "generated_at": "2026-12-09T20:01:22+00:00",
   "releases": [
     {
       "id": "mtr-windows",
@@ -264,7 +264,7 @@
       ],
       "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/devices-release-notes?tabs=panels",
       "error": null,
-      "is_new": true,
+      "is_new": false,
       "first_seen": "2026-12-08"
     },
     {
