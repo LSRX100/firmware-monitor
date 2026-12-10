@@ -7,9 +7,10 @@ known-issue lists from Logitech and Microsoft.
 The dashboard is a single HTML file. It reads `data/firmware.json` and
 needs no build step and no extra libraries in the browser. Tabs switch between CollabOS (the default), Service Provider (Teams
 Rooms on Windows, Teams Rooms on Android, Teams panels and Zoom Rooms),
-Logitech known issues and Microsoft known issues. The address hash
-keeps the selected tab, so a reload or a shared link opens the same
-one. `#microsoft` and `#zoom` open the Service Provider tab.
+Logitech known issues, Microsoft known issues and Google Meet known
+issues. The address hash keeps the selected tab, so a reload or a
+shared link opens the same one. `#microsoft` and `#zoom` open the
+Service Provider tab.
 
 **Dashboard:** <https://lsrx100.github.io/firmware-monitor/>
 
@@ -45,6 +46,7 @@ workflow updates.
 | CollabOS versions | [Logitech CollabOS hub](https://hub.sync.logitech.com/collabos) |
 | Logitech known issues | [Logitech known issues](https://hub.sync.logitech.com/known-issues) |
 | Microsoft known issues | [Teams devices known issues](https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues) |
+| Google Meet known issues | [Known issues with Meet hardware](https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware) |
 
 Microsoft Learn pages are server-rendered HTML. The Zoom article is in the
 page’s JSON-LD `articleBody` (the visible page is otherwise script-rendered).
@@ -137,13 +139,18 @@ you do not want to store a token.
    The JSON key stays `releases`. CollabOS devices are discovered from
    the hub landing page, so a new device space appears without an HTML
    change. A new known-issue vendor needs a tab in [`index.html`](index.html);
-   Logitech and Microsoft issues already render from `known_issues`.
+   Logitech, Microsoft and Google Meet issues already render from
+   `known_issues` (`logitech`, `microsoft` and `google`). If the Google
+   page cannot be read, the other sections still update and the Google
+   tab says the source is unavailable.
 4. Run `python3 scripts/scrape.py` and check `data/firmware.json` before
    relying on the daily job.
 
 Things that would need a parser change, not a new source: Zoom dropping
 JSON-LD `articleBody`; Logitech moving the guest token or the GraphQL
-field names; Microsoft renaming a tab panel id.
+field names; Microsoft renaming a tab panel id; Google Meet dropping
+the issue headings (`h2` categories and `h4` titles) on the hardware
+known-issues article.
 
 ## Data: `data/firmware.json`
 
@@ -154,13 +161,15 @@ field names; Microsoft renaming a tab panel id.
   "collabos": [ { "id": "roommate-changelog-cl8ab1oo", "device": "RoomMate" } ],
   "known_issues": {
     "logitech": [ { "id": "…", "title": "…", "is_new": false } ],
-    "microsoft": [ { "id": "…", "title": "…", "is_new": false } ]
+    "microsoft": [ { "id": "…", "title": "…", "is_new": false } ],
+    "google": [ { "id": "…", "title": "…", "is_new": false } ]
   }
 }
 ```
 
 `errors` is present only when a section failed, for example
-`"releases"`, `"logitech"` or `"microsoft_known_issues"`.
+`"releases"`, `"logitech"`, `"microsoft_known_issues"` or
+`"google_known_issues"`.
 
 ### `releases[]`
 

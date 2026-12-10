@@ -31,6 +31,10 @@ HTTP_TIMEOUT = 45
 LEARN_ROOMS = "https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note"
 LEARN_PANELS = "https://learn.microsoft.com/en-us/microsoftteams/devices/devices-release-notes?tabs=panels"
 LEARN_ISSUES = "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues"
+GOOGLE_MEET_ISSUES = (
+    "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware"
+)
+GOOGLE_ORIGIN = "https://knowledge.workspace.google.com"
 ZOOM_ROOMS = "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0063542"
 LOGI_COLLABOS = "https://hub.sync.logitech.com/collabos"
 LOGI_ISSUES = "https://hub.sync.logitech.com/known-issues"
@@ -688,6 +692,92 @@ def scrape_microsoft_issues(previous: list[dict[str, Any]]) -> list[dict[str, An
 
 
 # ---------------------------------------------------------------------------
+# Google Meet hardware known issues — server-rendered help article
+# ---------------------------------------------------------------------------
+
+DATE_IN_TEXT_RE = re.compile(
+    r"(January|February|March|April|May|June|July|August|September|"
+    r"October|November|December)\s+(\d{1,2}),\s+(\d{4})",
+    re.I,
+)
+WORKAROUND_RE = re.compile(r"[^.]*\bworkaround\b[^.]*\.", re.I)
+AFFECTED_RE = re.compile(r"Affected devices include ([^.]+)\.", re.I)
+
+
+def absolute_google_url(href: str | None) -> str:
+    if not href:
+        return GOOGLE_MEET_ISSUES
+    if href.startswith("http://") or href.startswith("https://"):
+        return href
+    if href.startswith("/"):
+        return GOOGLE_ORIGIN + href
+    return GOOGLE_MEET_ISSUES
+
+
+def first_date_in_text(text: str) -> str | None:
+    matched = DATE_IN_TEXT_RE.search(text or "")
+    if not matched:
+        return None
+    return parse_loose_date(matched.group(0))
+
+
+def scrape_google_issues(previous: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Known issues from the Google Meet hardware help article.
+
+    Categories are h2 headings and each issue is an h4 plus the paragraphs
+    that follow it. A page with no such issues is a failure, so the caller
+    can keep the last good list.
+    """
+    soup = learn_soup(GOOGLE_MEET_ISSUES)
+    article = soup.find("article") or soup.find("main") or soup
+    prev = index_by_id(previous, "id")
+    results: list[dict[str, Any]] = []
+    category = "Google Meet hardware"
+    for heading in article.find_all(["h2", "h4"]):
+        heading_text = text_of(heading)
+        if heading.name == "h2":
+            if heading_text.lower().startswith("still need help"):
+                break
+            if heading_text:
+                category = heading_text
+            continue
+        paragraphs: list[str] = []
+        for sibling in heading.next_siblings:
+            name = getattr(sibling, "name", None)
+            if name in {"h2", "h3", "h4"}:
+                break
+            if name in {"p", "div", "ul", "ol"}:
+                paragraph = text_of(sibling)
+                if paragraph:
+                    paragraphs.append(paragraph)
+        description = " ".join(paragraphs).strip() or None
+        workaround = None
+        if description:
+            found = WORKAROUND_RE.search(description)
+            if found:
+                workaround = found.group(0).strip()
+        affected = AFFECTED_RE.search(description or "")
+        anchor = heading.get("id")
+        title = heading_text or (anchor or "Untitled issue")
+        issue_id = anchor or issue_hash(title, category)
+        entry = {
+            "id": issue_id,
+            "product": affected.group(1).strip() if affected else None,
+            "platform": category,
+            "title": title,
+            "description": description,
+            "workaround": workaround,
+            "status": None,
+            "source": f"{GOOGLE_MEET_ISSUES}#{anchor}" if anchor else GOOGLE_MEET_ISSUES,
+            "released": first_date_in_text(description or ""),
+        }
+        results.append(mark_issue_new(entry, prev.get(issue_id)))
+    if not results:
+        raise RuntimeError("Google Meet known-issues page had no issue headings")
+    return results
+
+
+# ---------------------------------------------------------------------------
 # Zoom Rooms — JSON-LD articleBody on the support page (verified)
 # ---------------------------------------------------------------------------
 
@@ -810,6 +900,7 @@ def main() -> int:
     prev_issues = previous.get("known_issues") or {}
     prev_logi_issues = prev_issues.get("logitech") or []
     prev_ms_issues = prev_issues.get("microsoft") or []
+    prev_google_issues = prev_issues.get("google") or []
     prev_release_map = index_by_id(prev_releases, "id")
 
     # --- Releases (Teams + Zoom) ---
@@ -851,6 +942,11 @@ def main() -> int:
         print(f"logitech session: {logi_err}", file=sys.stderr)
 
     ms_issues, ms_err = safe_section("microsoft known issues", lambda: scrape_microsoft_issues(prev_ms_issues), prev_ms_issues)
+    google_issues, google_err = safe_section(
+        "google known issues",
+        lambda: scrape_google_issues(prev_google_issues),
+        prev_google_issues,
+    )
 
     payload = {
         "generated_at": utc_now().isoformat(timespec="seconds"),
@@ -859,6 +955,7 @@ def main() -> int:
         "known_issues": {
             "logitech": logi_issues,
             "microsoft": ms_issues,
+            "google": google_issues,
         },
     }
     errors = {
@@ -866,6 +963,7 @@ def main() -> int:
             "releases": releases_err,
             "logitech": logi_err,
             "microsoft_known_issues": ms_err,
+            "google_known_issues": google_err,
         }.items() if v
     }
     if errors:
@@ -876,7 +974,8 @@ def main() -> int:
     print(
         f"Wrote {OUT} — "
         f"{len(releases)} releases, {len(collabos)} CollabOS devices, "
-        f"{len(logi_issues)} Logitech issues, {len(ms_issues)} Microsoft issues"
+        f"{len(logi_issues)} Logitech issues, {len(ms_issues)} Microsoft issues, "
+        f"{len(google_issues)} Google Meet issues"
     )
     return 0
 

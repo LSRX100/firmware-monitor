@@ -695,12 +695,14 @@
         <button type="button" role="tab" id="tab-service-provider" data-tab="service-provider" aria-controls="panel-service-provider" aria-selected="false" tabindex="-1">Service Provider</button>
         <button type="button" role="tab" id="tab-logitech-issues" data-tab="logitech-issues" aria-controls="panel-logitech-issues" aria-selected="false" tabindex="-1">Logitech known issues</button>
         <button type="button" role="tab" id="tab-microsoft-issues" data-tab="microsoft-issues" aria-controls="panel-microsoft-issues" aria-selected="false" tabindex="-1">Microsoft known issues</button>
+        <button type="button" role="tab" id="tab-google-issues" data-tab="google-issues" aria-controls="panel-google-issues" aria-selected="false" tabindex="-1">Google Meet known issues</button>
       </div>
       <p id="load-state">Loading the latest snapshot…</p>
       <div id="panel-collabos" role="tabpanel" data-tab="collabos" aria-labelledby="tab-collabos"></div>
       <div id="panel-service-provider" role="tabpanel" data-tab="service-provider" aria-labelledby="tab-service-provider" hidden></div>
       <div id="panel-logitech-issues" role="tabpanel" data-tab="logitech-issues" aria-labelledby="tab-logitech-issues" hidden></div>
       <div id="panel-microsoft-issues" role="tabpanel" data-tab="microsoft-issues" aria-labelledby="tab-microsoft-issues" hidden></div>
+      <div id="panel-google-issues" role="tabpanel" data-tab="google-issues" aria-labelledby="tab-google-issues" hidden></div>
     </div>
   </main>
   <footer class="site-footer">
@@ -715,6 +717,7 @@
         <li><a href="https://hub.sync.logitech.com/collabos">Logitech CollabOS</a></li>
         <li><a href="https://hub.sync.logitech.com/known-issues">Logitech known issues</a></li>
         <li><a href="https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues">Microsoft Teams devices known issues</a></li>
+        <li><a href="https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware">Google Meet hardware known issues</a></li>
       </ul>
     </div>
   </footer>
@@ -1255,12 +1258,78 @@
         return section;
       }
 
-      var TAB_IDS = ["collabos", "service-provider", "logitech-issues", "microsoft-issues"];
+      function googleSection(issues, error) {
+        var query = "";
+        var list = h("div");
+        var summary = h("p", { class: "result-count" });
+        var search = h("input", {
+          class: "search",
+          type: "search",
+          placeholder: "Search Google Meet issues",
+          "aria-label": "Search Google Meet known issues"
+        });
+        var unavailable = error && !issues.length;
+
+        function renderList() {
+          if (unavailable) {
+            summary.textContent = "";
+            list.replaceChildren(emptyNote("Source unavailable. The Google Meet hardware known-issues page could not be read on the last run."));
+            return;
+          }
+          var needle = query.trim().toLowerCase();
+          var matched = issues.filter(function (item) {
+            return !needle || haystack(item).indexOf(needle) !== -1;
+          });
+          summary.textContent = matched.length + (matched.length === 1 ? " issue." : " issues.");
+          if (!matched.length) {
+            list.replaceChildren(emptyNote(needle ? "No issues match that search." : "No Google Meet issues were recorded."));
+            return;
+          }
+          var groups = new Map();
+          matched.forEach(function (item) {
+            var key = item.platform || item.product || "Other";
+            if (!groups.has(key)) groups.set(key, []);
+            groups.get(key).push(item);
+          });
+          var blocks = [];
+          groups.forEach(function (group, name) {
+            group.sort(function (a, b) { return (b.is_new === true) - (a.is_new === true); });
+            blocks.push(h(
+              "div",
+              { class: "group" },
+              h("h3", { class: "group-title" }, name, h("span", { class: "count" }, String(group.length))),
+              group.map(function (item) { return issueArticle(item, "h4"); })
+            ));
+          });
+          list.replaceChildren.apply(list, blocks);
+        }
+
+        search.addEventListener("input", function () {
+          query = search.value;
+          renderList();
+        });
+
+        var section = h(
+          "section",
+          { "aria-labelledby": "google-title" },
+          h("div", { class: "section-head" }, h("h2", { id: "google-title" }, "Google Meet known issues", h("span", { class: "count" }, String(issues.length)))),
+          h("p", { class: "section-intro" }, "Known issues for Google Meet hardware, grouped as on the Workspace help page."),
+          error && issues.length ? banner(error) : null,
+          unavailable ? null : h("div", { class: "toolbar" }, search),
+          summary,
+          list
+        );
+        renderList();
+        return section;
+      }
+
+      var TAB_IDS = ["collabos", "service-provider", "logitech-issues", "microsoft-issues", "google-issues"];
       var TAB_TITLES = {
         collabos: "CollabOS",
         "service-provider": "Service Provider",
         "logitech-issues": "Logitech known issues",
-        "microsoft-issues": "Microsoft known issues"
+        "microsoft-issues": "Microsoft known issues",
+        "google-issues": "Google Meet known issues"
       };
 
       function tabFromHash() {
@@ -1315,6 +1384,7 @@
         );
         document.getElementById("panel-logitech-issues").replaceChildren(logiSection(known.logitech || [], errors.logitech || null));
         document.getElementById("panel-microsoft-issues").replaceChildren(msSection(known.microsoft || [], errors.microsoft_known_issues || null));
+        document.getElementById("panel-google-issues").replaceChildren(googleSection(known.google || [], errors.google_known_issues || null));
         showTab(tabFromHash(), true);
       }
 
