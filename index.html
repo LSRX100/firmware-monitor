@@ -798,17 +798,27 @@
         if (!iso) return "Last updated time was not recorded";
         var date = new Date(iso);
         if (Number.isNaN(date.getTime())) return "Last updated " + iso;
-        var formatted = new Intl.DateTimeFormat("en-IE", {
+        var options = {
           timeZone: "Europe/Dublin",
           day: "numeric",
           month: "long",
           year: "numeric",
           hour: "2-digit",
           minute: "2-digit",
-          hourCycle: "h23",
           timeZoneName: "short"
-        }).format(date);
-        return "Last updated " + formatted + " (Europe/Dublin)";
+        };
+        try {
+          options.hourCycle = "h23";
+          return "Last updated " + new Intl.DateTimeFormat("en-IE", options).format(date) + " (Europe/Dublin)";
+        } catch (err) {
+          try {
+            delete options.hourCycle;
+            options.hour12 = false;
+            return "Last updated " + new Intl.DateTimeFormat("en-GB", options).format(date) + " (Europe/Dublin)";
+          } catch (err2) {
+            return "Last updated " + iso + " (Europe/Dublin)";
+          }
+        }
       }
 
       function badge() {
@@ -1216,18 +1226,55 @@
         node.textContent = message;
       }
 
+      function fetchError(message) {
+        var error = new Error(message);
+        error.kind = "fetch";
+        return error;
+      }
+
       function fetchJson(url) {
-        return fetch(url, { cache: "no-cache" }).then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
+        // Do not set fetch cache mode. Safari can reject cache: "no-cache"
+        // with TypeError: Load failed even when the URL itself returns 200.
+        return fetch(url).then(function (res) {
+          if (!res.ok) throw fetchError("HTTP " + res.status + " for " + url);
+          return res.json().catch(function () {
+            throw fetchError("The response from " + url + " was not valid JSON");
+          });
+        }).catch(function (err) {
+          if (err && err.kind === "fetch") throw err;
+          throw fetchError((err && err.message ? err.message : "Fetch failed") + " for " + url);
         });
       }
 
+      function localSnapshotUrl(search) {
+        var url = new URL(location.href);
+        var path = url.pathname || "/";
+        if (/\/index\.html$/i.test(path)) path = path.replace(/\/index\.html$/i, "/");
+        else if (path.charAt(path.length - 1) !== "/") path += "/";
+        url.pathname = path + "data/firmware.json";
+        url.search = search || "";
+        url.hash = "";
+        return url.toString();
+      }
+
       function load() {
-        return fetchJson("data/firmware.json").catch(function (err) {
-          if (location.protocol === "file:") return fetchJson(RAW);
-          throw err;
+        if (location.protocol === "file:") return fetchJson(RAW);
+        return fetchJson(localSnapshotUrl("")).catch(function () {
+          return fetchJson("data/firmware.json");
+        }).catch(function () {
+          return fetchJson(RAW);
         });
+      }
+
+      function draw(data) {
+        try {
+          render(data);
+        } catch (err) {
+          console.error(err);
+          var wrapped = new Error(err && err.message ? err.message : "Render failed");
+          wrapped.kind = "render";
+          throw wrapped;
+        }
       }
 
       var TOKEN_KEY = "firmware-monitor-github-token";
@@ -1337,23 +1384,44 @@
         document.getElementById("token-input").focus();
       }
 
+      var TOKEN_HELP = "Create a fine-grained personal access token for this repository only, with Actions read and write.";
+      var TOKEN_NEW_URL = "https://github.com/settings/personal-access-tokens/new";
+
+      function tokenHelpNode(lead) {
+        var span = document.createElement("span");
+        span.append(document.createTextNode(lead + " " + TOKEN_HELP + " "));
+        var link = document.createElement("a");
+        link.href = TOKEN_NEW_URL;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Create a token on GitHub";
+        span.append(link, document.createTextNode("."));
+        return span;
+      }
+
       function tokenRejected(status) {
         finishBusy();
         stopPoll();
-        setRefreshStatus("error", "The token was rejected (HTTP " + status + "). It may be invalid, expired, or missing Actions access to this repository.");
-        openTokenDialog("That token was rejected. Paste a replacement, or forget the saved token.");
+        if (status === 401) {
+          setRefreshStatus("error", tokenHelpNode("This token is invalid or expired."));
+          openTokenDialog("This token is invalid or expired. " + TOKEN_HELP);
+          return;
+        }
+        setRefreshStatus("error", tokenHelpNode("GitHub rejected the token (HTTP " + status + ")."));
+        openTokenDialog("GitHub rejected the token. " + TOKEN_HELP);
       }
 
       function reloadFresh() {
-        var bust = "?t=" + Date.now();
-        return fetchJson(RAW + bust).catch(function () {
-          return fetchJson("data/firmware.json" + bust);
-        }).then(render);
+        var bust = "t=" + Date.now();
+        var raw = RAW + (RAW.indexOf("?") === -1 ? "?" : "&") + bust;
+        return fetchJson(raw).catch(function () {
+          return fetchJson(localSnapshotUrl(bust));
+        }).then(draw);
       }
 
       function pollRun(token, startedAt, generation) {
         if (generation !== refreshGeneration) return;
-        fetch(RUNS_URL, { headers: githubHeaders(token), cache: "no-store" }).then(function (res) {
+        fetch(RUNS_URL, { headers: githubHeaders(token) }).then(function (res) {
           if (generation !== refreshGeneration) return null;
           if (res.status === 401 || res.status === 403) {
             tokenRejected(res.status);
@@ -1399,8 +1467,12 @@
             setRefreshStatus("progress", "Refresh finished. Loading the new snapshot…");
             reloadFresh().then(function () {
               setRefreshStatus("ok", statusWithLink("Refresh finished", runUrl, "View the run"));
-            }).catch(function () {
-              setRefreshStatus("error", statusWithLink("The workflow finished, but the new snapshot is not available yet. GitHub Pages can take about a minute", runUrl, "View the run"));
+            }).catch(function (err) {
+              console.error(err);
+              var message = err && err.kind === "render"
+                ? "The new snapshot was loaded, but the page could not draw it. Details are in the browser console"
+                : "The workflow finished, but the new snapshot is not available yet. GitHub Pages can take about a minute";
+              setRefreshStatus("error", statusWithLink(message, runUrl, "View the run"));
             });
             return;
           }
@@ -1478,7 +1550,12 @@
       document.getElementById("token-dialog").addEventListener("close", clearTokenField);
       syncForgetButtons();
 
-      load().then(render).catch(function () {
+      load().then(draw).catch(function (err) {
+        console.error(err);
+        if (err && err.kind === "render") {
+          fail("The snapshot was loaded, but the page could not draw it. Details are in the browser console.");
+          return;
+        }
         fail("The snapshot could not be loaded. From a local file, the page reads the published copy on GitHub. Over HTTP it reads data/firmware.json next to this page.");
       });
     })();
