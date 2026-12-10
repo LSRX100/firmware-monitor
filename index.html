@@ -226,21 +226,30 @@
     .refresh-status.is-ok { color: var(--success); }
     .refresh-status.is-progress { color: #7d8590; }
     .refresh-alt { margin: 2px 0 0; font-size: 14px; }
-    nav.on-page {
+    #service-provider-heading { margin: 0 0 4px; }
+    .tablist {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 0;
-      margin: 12px 0 0;
-      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      margin: 0 0 16px;
     }
-    nav.on-page a {
-      padding: 8px 16px;
+    .tablist [role="tab"] {
+      appearance: none;
+      background: transparent;
+      border: 0;
       border-bottom: 2px solid transparent;
-      color: #e6edf3;
+      border-radius: 0;
+      box-shadow: none;
+      margin: 0 0 -1px;
+      padding: 8px 16px;
+      color: var(--text);
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
     }
-    nav.on-page a:hover {
-      color: #ffffff;
-      text-decoration: none;
+    .tablist [role="tab"]:hover { border-bottom-color: var(--border); }
+    .tablist [role="tab"][aria-selected="true"] {
+      font-weight: 600;
       border-bottom-color: #f78166;
     }
 
@@ -303,15 +312,12 @@
       .cards { grid-template-columns: 1fr 1fr; }
     }
     .card {
-      background: var(--canvas);
-      border: 1px solid var(--border);
-      border-radius: 6px;
       padding: 0 0 12px;
       display: flex;
       flex-direction: column;
       min-width: 0;
-      overflow: hidden;
     }
+    .history-open { margin-top: 8px; }
     .card-top, .issue-head, .hist-top {
       display: flex;
       justify-content: space-between;
@@ -403,7 +409,7 @@
     .hist-ver { font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
     .hist-date { color: var(--text-muted); font-size: 12px; white-space: nowrap; }
 
-    .panel {
+    .panel, .card {
       background: var(--canvas);
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -550,6 +556,20 @@
       width: calc(100% - 32px);
       box-shadow: 0 8px 24px rgba(31, 35, 40, 0.2);
     }
+    #history-dialog { padding: 0; max-width: 40rem; }
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      background: var(--canvas-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+    .history-head h2 { margin: 0; }
+    .history-body { padding: 8px 16px 16px; }
+    #history-dialog-list { margin: 8px 0 0; padding-left: 1.2rem; }
+    #history-dialog-list li { margin: 10px 0; }
     dialog::backdrop { background: rgba(31, 35, 40, 0.5); }
     dialog h2 {
       font-size: 16px;
@@ -641,7 +661,7 @@
       html { scroll-behavior: auto; }
     }
     @media print {
-      .theme-btn, .refresh-btn, .refresh-status, .refresh-alt, dialog, .skip, nav.on-page, .text-btn, .toolbar { display: none !important; }
+      .theme-btn, .refresh-btn, .refresh-status, .refresh-alt, dialog, .skip, .tablist, .text-btn, .toolbar { display: none !important; }
       body, .site-header, .site-footer, .card, .panel, .workaround { background: #fff; color: #000; }
       .site-header, .site-header h1, .site-header a, .lede, .updated { color: #000; background: #fff; }
       .card, .issue, table.devices tr { break-inside: avoid; }
@@ -670,18 +690,24 @@
       <p class="updated" id="updated">Last updated —</p>
       <p class="refresh-status" id="refresh-status" role="status"></p>
       <p class="refresh-alt"><a href="https://github.com/luca-simoneruspantini/firmware-monitor/actions/workflows/firmware.yml">Run on GitHub instead</a></p>
-      <nav class="on-page" aria-label="On this page">
-        <a href="#releases">Releases</a>
-        <a href="#collabos">CollabOS</a>
-        <a href="#logitech-issues">Logitech known issues</a>
-        <a href="#microsoft-issues">Microsoft known issues</a>
-      </nav>
     </div>
   </header>
   <main id="main">
     <div class="wrap">
+      <h2 id="service-provider-heading">Service Provider</h2>
+      <div role="tablist" class="tablist" id="provider-tabs" aria-labelledby="service-provider-heading">
+        <button type="button" role="tab" id="tab-collabos" data-tab="collabos" aria-controls="panel-collabos" aria-selected="true" tabindex="0">CollabOS</button>
+        <button type="button" role="tab" id="tab-microsoft" data-tab="microsoft" aria-controls="panel-microsoft" aria-selected="false" tabindex="-1">Microsoft</button>
+        <button type="button" role="tab" id="tab-zoom" data-tab="zoom" aria-controls="panel-zoom" aria-selected="false" tabindex="-1">Zoom</button>
+        <button type="button" role="tab" id="tab-logitech-issues" data-tab="logitech-issues" aria-controls="panel-logitech-issues" aria-selected="false" tabindex="-1">Logitech known issues</button>
+        <button type="button" role="tab" id="tab-microsoft-issues" data-tab="microsoft-issues" aria-controls="panel-microsoft-issues" aria-selected="false" tabindex="-1">Microsoft known issues</button>
+      </div>
       <p id="load-state">Loading the latest snapshot…</p>
-      <div id="app" hidden></div>
+      <div id="panel-collabos" role="tabpanel" data-tab="collabos" aria-labelledby="tab-collabos"></div>
+      <div id="panel-microsoft" role="tabpanel" data-tab="microsoft" aria-labelledby="tab-microsoft" hidden></div>
+      <div id="panel-zoom" role="tabpanel" data-tab="zoom" aria-labelledby="tab-zoom" hidden></div>
+      <div id="panel-logitech-issues" role="tabpanel" data-tab="logitech-issues" aria-labelledby="tab-logitech-issues" hidden></div>
+      <div id="panel-microsoft-issues" role="tabpanel" data-tab="microsoft-issues" aria-labelledby="tab-microsoft-issues" hidden></div>
     </div>
   </main>
   <footer class="site-footer">
@@ -699,6 +725,16 @@
       </ul>
     </div>
   </footer>
+  <dialog id="history-dialog" aria-labelledby="history-dialog-title" aria-describedby="history-dialog-name">
+    <div class="history-head">
+      <h2 id="history-dialog-title">Recent history</h2>
+      <button type="button" class="theme-btn" id="history-close">Close</button>
+    </div>
+    <div class="history-body">
+      <p id="history-dialog-name"></p>
+      <ol id="history-dialog-list"></ol>
+    </div>
+  </dialog>
   <dialog id="token-dialog" aria-labelledby="token-dialog-title">
     <form id="token-form" method="dialog">
       <h2 id="token-dialog-title">GitHub token</h2>
@@ -858,32 +894,47 @@
         return block;
       }
 
-      function historyBlock(release) {
-        var items = (release.history || []).filter(function (item, index) {
+      function recentItems(entry) {
+        var list = entry && entry.history;
+        if (!Array.isArray(list)) return [];
+        return list.filter(function (item, index) {
           if (!item || (!item.version && !item.released)) return false;
-          if (index === 0 && item.version && item.version === release.version) return false;
+          if (index === 0 && item.version && entry.version && item.version === entry.version) return false;
           return true;
+        }).slice(0, 5);
+      }
+
+      function openHistory(name, items, opener) {
+        var dialog = document.getElementById("history-dialog");
+        document.getElementById("history-dialog-name").textContent = name || "Service provider";
+        var list = document.getElementById("history-dialog-list");
+        var rows = items.map(function (item) {
+          var notes = (item.highlights || []).slice(0, 3);
+          return h(
+            "li",
+            null,
+            h(
+              "div",
+              { class: "hist-top" },
+              item.version ? h("span", { class: "hist-ver" }, item.version) : null,
+              item.released ? h("span", { class: "hist-date" }, formatDate(item.released)) : null
+            ),
+            notes.length ? h("ul", null, notes.map(function (text) { return h("li", null, text); })) : null
+          );
         });
-        if (!items.length) return null;
-        return h(
-          "details",
-          { class: "history" },
-          h("summary", null, "Recent history", h("span", { class: "count" }, String(items.length))),
-          h("ol", null, items.map(function (item) {
-            var notes = (item.highlights || []).slice(0, 3);
-            return h(
-              "li",
-              null,
-              h(
-                "div",
-                { class: "hist-top" },
-                item.version ? h("span", { class: "hist-ver" }, item.version) : null,
-                item.released ? h("span", { class: "hist-date" }, formatDate(item.released)) : null
-              ),
-              notes.length ? h("ul", null, notes.map(function (text) { return h("li", null, text); })) : null
-            );
-          }))
-        );
+        list.replaceChildren.apply(list, rows);
+        dialog._opener = opener || null;
+        if (typeof dialog.showModal === "function") {
+          if (!dialog.open) dialog.showModal();
+        } else dialog.setAttribute("open", "");
+      }
+
+      function historyButton(name, items) {
+        var button = h("button", { type: "button", class: "theme-btn history-open", "aria-haspopup": "dialog" }, "Recent history");
+        button.addEventListener("click", function () {
+          openHistory(name, items, button);
+        });
+        return button;
       }
 
       function releaseCard(release) {
@@ -905,20 +956,26 @@
           release.error ? h("p", { class: "inline-note" }, "Last run failed for this product. Showing the last recorded version.") : null,
           highlights(release.highlights),
           release.source ? h("p", { class: "links" }, ext(release.source, "Release notes")) : null,
-          historyBlock(release)
+          (function () {
+            var past = recentItems(release);
+            return past.length ? historyButton(release.name || release.id || "Service provider", past) : null;
+          })()
         );
       }
 
-      function releasesSection(releases, error) {
+      function versionPanel(title, intro, releases, ids) {
+        var order = {};
+        ids.forEach(function (id, index) { order[id] = index; });
+        var items = (releases || []).filter(function (item) { return Object.prototype.hasOwnProperty.call(order, item.id); });
+        items.sort(function (a, b) { return order[a.id] - order[b.id]; });
         return h(
           "section",
-          { id: "releases", "aria-labelledby": "releases-title" },
-          h("div", { class: "section-head" }, h("h2", { id: "releases-title" }, "Releases", h("span", { class: "count" }, String(releases.length)))),
-          h("p", { class: "section-intro" }, "Latest app versions for Teams Rooms on Windows, Teams Rooms on Android, Teams panels and Zoom Rooms."),
-          error ? banner(error) : null,
-          releases.length
-            ? h("div", { class: "cards" }, releases.map(releaseCard))
-            : h("p", { class: "empty" }, "No releases were recorded.")
+          { "aria-label": title },
+          h("div", { class: "section-head" }, h("h2", null, title, h("span", { class: "count" }, String(items.length)))),
+          h("p", { class: "section-intro" }, intro),
+          items.length
+            ? h("div", { class: "cards" }, items.map(releaseCard))
+            : h("p", { class: "empty" }, "No versions were recorded.")
         );
       }
 
@@ -949,18 +1006,21 @@
               }
               var name = row.device_url ? ext(row.device_url, row.device || row.id || "Device") : (row.device || row.id || "Device");
               var notes = row.notes_url ? ext(row.notes_url, "Release notes") : "—";
+              var notesCell = h("td", { "data-label": "Notes" }, notes);
+              var past = recentItems(row);
+              if (past.length) notesCell.append(historyButton(row.device || row.id || "CollabOS", past));
               return h("tr", null,
                 h("td", { "data-label": "Device" }, name),
                 versionCell,
                 h("td", { "data-label": "Released" }, row.released ? formatDate(row.released) : "—"),
-                h("td", { "data-label": "Notes" }, notes)
+                notesCell
               );
             }))
           ));
         }
         return h(
           "section",
-          { id: "collabos", "aria-labelledby": "collabos-title" },
+          { "aria-labelledby": "collabos-title" },
           h("div", { class: "section-head" }, h("h2", { id: "collabos-title" }, "CollabOS", h("span", { class: "count" }, String(rows.length) + " devices"))),
           h("p", { class: "section-intro" }, "Latest CollabOS release published for each device on the Logitech hub. A device with no version post is marked as not yet published."),
           showBanner ? banner(error) : null,
@@ -1123,7 +1183,7 @@
 
         var section = h(
           "section",
-          { id: "logitech-issues", "aria-labelledby": "logi-title" },
+          { "aria-labelledby": "logi-title" },
           h("div", { class: "section-head" }, h("h2", { id: "logi-title" }, "Logitech known issues")),
           h("p", { class: "section-intro" }, "Issues from the Logitech CollabOS hub. Choose unresolved or resolved, or show both with unresolved issues first."),
           logitechApplies(error, "issues") ? banner(error) : null,
@@ -1190,7 +1250,7 @@
 
         var section = h(
           "section",
-          { id: "microsoft-issues", "aria-labelledby": "ms-title" },
+          { "aria-labelledby": "ms-title" },
           h("div", { class: "section-head" }, h("h2", { id: "ms-title" }, "Microsoft known issues")),
           h("p", { class: "section-intro" }, "Known issues from Microsoft Learn, grouped by platform."),
           error ? banner(error) : null,
@@ -1202,21 +1262,60 @@
         return section;
       }
 
+      var TAB_IDS = ["collabos", "microsoft", "zoom", "logitech-issues", "microsoft-issues"];
+      var TAB_TITLES = {
+        collabos: "CollabOS",
+        microsoft: "Microsoft",
+        zoom: "Zoom",
+        "logitech-issues": "Logitech known issues",
+        "microsoft-issues": "Microsoft known issues"
+      };
+
+      function tabFromHash() {
+        var raw = (location.hash || "").replace(/^#/, "").replace(/^\/+/, "").replace(/\/+$/, "");
+        return TAB_IDS.indexOf(raw) === -1 ? "collabos" : raw;
+      }
+
+      function showTab(id, fromHash) {
+        if (TAB_IDS.indexOf(id) === -1) id = "collabos";
+        document.querySelectorAll("#provider-tabs [role='tab']").forEach(function (btn) {
+          var on = btn.getAttribute("data-tab") === id;
+          btn.setAttribute("aria-selected", on ? "true" : "false");
+          btn.tabIndex = on ? 0 : -1;
+        });
+        document.querySelectorAll("[role='tabpanel']").forEach(function (panel) {
+          panel.hidden = panel.getAttribute("data-tab") !== id;
+        });
+        document.title = TAB_TITLES[id] + " · Firmware monitor";
+        if (!fromHash) {
+          var next = "#" + id;
+          if (location.hash !== next) location.hash = next;
+        }
+      }
+
       function render(data) {
         var releases = data.releases || [];
         var collabos = data.collabos || [];
         var known = data.known_issues || {};
         var errors = data.errors || {};
         document.getElementById("updated").textContent = formatUpdated(data.generated_at);
-        var app = document.getElementById("app");
-        app.hidden = false;
         document.getElementById("load-state").hidden = true;
-        app.replaceChildren(
-          releasesSection(releases, errors.releases || null),
-          collabosSection(collabos, errors.logitech || null),
-          logiSection(known.logitech || [], errors.logitech || null),
-          msSection(known.microsoft || [], errors.microsoft_known_issues || null)
-        );
+        document.getElementById("panel-collabos").replaceChildren(collabosSection(collabos, errors.logitech || null));
+        document.getElementById("panel-microsoft").replaceChildren(versionPanel(
+          "Microsoft",
+          "Teams Rooms on Windows, Teams Rooms on Android and Teams panels.",
+          releases,
+          ["mtr-windows", "mtr-android", "teams-panels"]
+        ));
+        document.getElementById("panel-zoom").replaceChildren(versionPanel(
+          "Zoom",
+          "Zoom Rooms.",
+          releases,
+          ["zoom-rooms"]
+        ));
+        document.getElementById("panel-logitech-issues").replaceChildren(logiSection(known.logitech || [], errors.logitech || null));
+        document.getElementById("panel-microsoft-issues").replaceChildren(msSection(known.microsoft || [], errors.microsoft_known_issues || null));
+        showTab(tabFromHash(), true);
       }
 
       function fail(message) {
@@ -1549,6 +1648,45 @@
       });
       document.getElementById("token-dialog").addEventListener("close", clearTokenField);
       syncForgetButtons();
+
+      var providerTabs = document.getElementById("provider-tabs");
+      providerTabs.addEventListener("click", function (event) {
+        var button = event.target.closest ? event.target.closest("[role='tab']") : null;
+        if (!button || !providerTabs.contains(button)) return;
+        showTab(button.getAttribute("data-tab"), false);
+      });
+      providerTabs.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
+        var buttons = Array.prototype.slice.call(providerTabs.querySelectorAll("[role='tab']"));
+        var current = buttons.indexOf(document.activeElement);
+        if (current === -1) return;
+        event.preventDefault();
+        var next = current;
+        if (event.key === "ArrowRight") next = (current + 1) % buttons.length;
+        else if (event.key === "ArrowLeft") next = (current - 1 + buttons.length) % buttons.length;
+        else if (event.key === "Home") next = 0;
+        else next = buttons.length - 1;
+        buttons[next].focus();
+        showTab(buttons[next].getAttribute("data-tab"), false);
+      });
+      window.addEventListener("hashchange", function () {
+        showTab(tabFromHash(), true);
+      });
+      showTab(tabFromHash(), true);
+
+      var historyDialog = document.getElementById("history-dialog");
+      document.getElementById("history-close").addEventListener("click", function () {
+        if (historyDialog.close) historyDialog.close();
+        else historyDialog.removeAttribute("open");
+      });
+      historyDialog.addEventListener("click", function (event) {
+        if (event.target === historyDialog && historyDialog.close) historyDialog.close();
+      });
+      historyDialog.addEventListener("close", function () {
+        var opener = historyDialog._opener;
+        historyDialog._opener = null;
+        if (opener && opener.focus) opener.focus();
+      });
 
       load().then(draw).catch(function (err) {
         console.error(err);

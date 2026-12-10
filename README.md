@@ -5,7 +5,11 @@ Android), Teams panels, Zoom Rooms and Logitech CollabOS devices, plus
 known-issue lists from Logitech and Microsoft.
 
 The dashboard is a single HTML file. It reads `data/firmware.json` and
-needs no build step and no extra libraries in the browser.
+needs no build step and no extra libraries in the browser. A Service
+Provider tab bar switches between CollabOS (the default), Microsoft,
+Zoom, Logitech known issues and Microsoft known issues. The address
+hash keeps the selected tab, so a reload or a shared link opens the
+same one.
 
 **Dashboard:** <https://luca-simoneruspantini.github.io/firmware-monitor/>
 
@@ -127,11 +131,12 @@ you do not want to store a token.
 2. Call it from `main()`. Wrap a whole section in `safe_section`, or
    follow the Logitech pattern, so a failure prints the error, keeps the
    previous JSON for that section, and sets `errors`.
-3. Releases appended to the `releases` list show up as cards on their
-   own. CollabOS devices are discovered from the hub landing page, so a
-   new device space appears without an HTML change. A new known-issue
-   vendor needs a section in [`index.html`](index.html); Logitech and
-   Microsoft issues already render from `known_issues`.
+3. Microsoft and Zoom entries in the `releases` list show as cards on
+   those tabs (`mtr-windows`, `mtr-android`, `teams-panels`, `zoom-rooms`).
+   The JSON key stays `releases`. CollabOS devices are discovered from
+   the hub landing page, so a new device space appears without an HTML
+   change. A new known-issue vendor needs a tab in [`index.html`](index.html);
+   Logitech and Microsoft issues already render from `known_issues`.
 4. Run `python3 scripts/scrape.py` and check `data/firmware.json` before
    relying on the daily job.
 
