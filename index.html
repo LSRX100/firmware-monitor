@@ -392,7 +392,7 @@
       .full-versions tr { grid-template-columns: 1fr; }
       .full-versions td { text-align: left; }
     }
-    .date, .meta, .first-seen { color: var(--text-muted); margin: 2px 0 0; }
+    .date, .meta { color: var(--text-muted); margin: 2px 0 0; }
     .kicker {
       margin: 12px 0 4px;
       font-size: 12px;
@@ -405,7 +405,7 @@
     }
     ul.highlights li, .history li { margin: 4px 0; }
     .links { margin: 8px 0 0; }
-    .badge, .chip {
+    .chip {
       display: inline-block;
       flex: none;
       padding: 0 7px;
@@ -417,11 +417,6 @@
       border-radius: 2em;
       border: 1px solid transparent;
       white-space: nowrap;
-    }
-    .badge {
-      color: var(--accent);
-      background: var(--accent-subtle);
-      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
     }
     .text-btn {
       background: none;
@@ -482,7 +477,6 @@
     }
     .devices td { overflow-wrap: anywhere; }
     .ver-cell { font-family: var(--font-mono); font-size: 12px; }
-    .ver-cell .badge { margin-left: 8px; vertical-align: middle; }
 
     .toolbar {
       display: flex;
@@ -901,10 +895,6 @@
         }
       }
 
-      function badge() {
-        return h("span", { class: "badge" }, "New");
-      }
-
       function banner(detail) {
         return h(
           "div",
@@ -1014,13 +1004,11 @@
           h(
             "div",
             { class: "card-top" },
-            h("h3", null, release.name || release.id || "Release"),
-            release.is_new ? badge() : null
+            h("h3", null, release.name || release.id || "Release")
           ),
           version,
           h("p", { class: "date" }, formatDate(release.released)),
           fullVersionsTable(release),
-          release.is_new && release.first_seen ? h("p", { class: "first-seen" }, "First recorded " + formatDate(release.first_seen)) : null,
           release.error ? h("p", { class: "inline-note" }, "Last run failed for this product. Showing the last recorded version.") : null,
           highlights(release.highlights),
           release.source ? h("p", { class: "links" }, ext(release.source, "Release notes")) : null,
@@ -1064,7 +1052,6 @@
               var versionBits = [];
               if (row.version) {
                 versionBits.push(document.createTextNode(row.version));
-                if (row.is_new) versionBits.push(badge());
               } else {
                 versionBits.push(h("span", { class: "unpublished" }, "not yet published"));
               }
@@ -1141,8 +1128,7 @@
         return wrap;
       }
 
-      function issueArticle(issue, titleTag, showNew) {
-        if (showNew == null) showNew = true;
+      function issueArticle(issue, titleTag) {
         var meta = [];
         if (issue.product && issue.product !== issue.platform) meta.push(issue.product);
         if (issue.platform && issue.product !== issue.platform) meta.push(issue.platform);
@@ -1159,10 +1145,9 @@
         return h(
           "article",
           { class: "issue" },
-          h("div", { class: "issue-head" }, h(titleTag, null, issue.title || "Untitled issue"), showNew && issue.is_new ? badge() : null),
+          h("div", { class: "issue-head" }, h(titleTag, null, issue.title || "Untitled issue")),
           h("div", { class: "chips" }, chip(issue.status)),
           metaNode,
-          issue.is_new && issue.first_seen ? h("p", { class: "first-seen" }, "First recorded " + formatDate(issue.first_seen)) : null,
           issue.description ? clamped(issue.description) : null,
           issue.workaround ? h("div", { class: "workaround" }, h("p", { class: "kicker" }, "Workaround"), clamped(issue.workaround)) : null,
           issue.source ? h("p", { class: "links" }, ext(issue.source, "View source")) : null
@@ -1207,9 +1192,7 @@
             return true;
           });
           matched.sort(function (a, b) {
-            var rank = statusRank(a.status) - statusRank(b.status);
-            if (rank !== 0) return rank;
-            return (b.is_new === true) - (a.is_new === true);
+            return statusRank(a.status) - statusRank(b.status);
           });
           var unresolved = matched.filter(function (item) { return statusRank(item.status) === 0; }).length;
           if (filter === "all") {
@@ -1301,7 +1284,6 @@
           });
           var blocks = [];
           groups.forEach(function (group, name) {
-            group.sort(function (a, b) { return (b.is_new === true) - (a.is_new === true); });
             blocks.push(h(
               "div",
               { class: "group" },
@@ -1366,12 +1348,11 @@
           });
           var blocks = [];
           groups.forEach(function (group, name) {
-            group.sort(function (a, b) { return (b.is_new === true) - (a.is_new === true); });
             blocks.push(h(
               "div",
               { class: "group" },
               h("h3", { class: "group-title" }, name, h("span", { class: "count" }, String(group.length))),
-              group.map(function (item) { return issueArticle(item, "h4", false); })
+              group.map(function (item) { return issueArticle(item, "h4"); })
             ));
           });
           list.replaceChildren.apply(list, blocks);

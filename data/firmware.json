@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T20:23:28+00:00",
+  "generated_at": "2026-12-10T20:30:45+00:00",
   "releases": [
     {
       "id": "mtr-windows",
@@ -141,7 +141,6 @@
       "full_versions_note": null,
       "source": "https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Windows",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -299,7 +298,6 @@
       "full_versions_note": null,
       "source": "https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Android",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -429,7 +427,6 @@
       "full_versions_note": null,
       "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/devices-release-notes?tabs=panels",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-08"
     },
     {
@@ -891,7 +888,6 @@
       "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download.",
       "source": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0063542",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     }
   ],
@@ -904,7 +900,6 @@
       "notes_url": null,
       "device_url": "https://hub.sync.logitech.com/roommate-2-pro",
       "error": null,
-      "is_new": false,
       "first_seen": null
     },
     {
@@ -915,7 +910,6 @@
       "notes_url": "https://hub.sync.logitech.com/roommate/post/collabos-2-2-c-2-2-151-m5KbuxseUYRPQhJ",
       "device_url": "https://hub.sync.logitech.com/roommate",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -926,7 +920,6 @@
       "notes_url": null,
       "device_url": "https://hub.sync.logitech.com/rallysystem-2-pro",
       "error": null,
-      "is_new": false,
       "first_seen": null
     },
     {
@@ -937,7 +930,6 @@
       "notes_url": null,
       "device_url": "https://hub.sync.logitech.com/rally-ai-camera-pro",
       "error": null,
-      "is_new": false,
       "first_seen": null
     },
     {
@@ -948,7 +940,6 @@
       "notes_url": "https://hub.sync.logitech.com/rally-ai-camera/post/collabos-2-2-194-PCnQjassXeQts2z",
       "device_url": "https://hub.sync.logitech.com/rally-ai-camera",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -959,7 +950,6 @@
       "notes_url": "https://hub.sync.logitech.com/meetup2/post/collabos-2-2-c-2-2-125-IGPKhxID6c5jCLV",
       "device_url": "https://hub.sync.logitech.com/meetup2",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -970,7 +960,6 @@
       "notes_url": "https://hub.sync.logitech.com/tap-ip-2/post/collabos-2-2-c-2-2-114-iAbZcoFyId7RPDx",
       "device_url": "https://hub.sync.logitech.com/tap-ip-2",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -981,7 +970,6 @@
       "notes_url": "https://hub.sync.logitech.com/tapip/post/collabos-2-2-c-2-2-155-ZStx4iPqRihZh6W",
       "device_url": "https://hub.sync.logitech.com/tapip",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -992,7 +980,6 @@
       "notes_url": "https://hub.sync.logitech.com/tap-scheduler-2/post/collabos-2-2-b-2-2-113-caUkoAeQ4OPAvv0",
       "device_url": "https://hub.sync.logitech.com/tap-scheduler-2",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -1003,7 +990,6 @@
       "notes_url": "https://hub.sync.logitech.com/tapscheduler/post/collabos-2-2-c-2-2-155-6753A7te8jAcuRI",
       "device_url": "https://hub.sync.logitech.com/tapscheduler",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -1014,7 +1000,6 @@
       "notes_url": "https://hub.sync.logitech.com/sight/post/collabos-2-2-c-2-2-109-RL4wbYEdLLlDkyN",
       "device_url": "https://hub.sync.logitech.com/sight",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -1025,7 +1010,6 @@
       "notes_url": "https://hub.sync.logitech.com/dockflex/post/collabos-2-2-c-2-2-144-5MW9ch0aYUEib4F",
       "device_url": "https://hub.sync.logitech.com/dockflex",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -1036,7 +1020,6 @@
       "notes_url": "https://hub.sync.logitech.com/rally-bar-2/post/collabos-2-2-c-2-2-97-lYHAO66AnmIueqW",
       "device_url": "https://hub.sync.logitech.com/rally-bar-2",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -1047,7 +1030,6 @@
       "notes_url": "https://hub.sync.logitech.com/rallybar/post/collabos-2-2-c-2-2-189-cJGIulZEPufuOA8",
       "device_url": "https://hub.sync.logitech.com/Rally-Bar",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -1058,7 +1040,6 @@
       "notes_url": "https://hub.sync.logitech.com/rallybar/post/collabos-2-2-c-2-2-189-cJGIulZEPufuOA8",
       "device_url": "https://hub.sync.logitech.com/rallybarmini",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -1069,7 +1050,6 @@
       "notes_url": "https://hub.sync.logitech.com/rallybarhuddle/post/collabos-2-2-c-2-2-136-C61hzyRbUll6F3K",
       "device_url": "https://hub.sync.logitech.com/rallybarhuddle",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -1080,7 +1060,6 @@
       "notes_url": "https://hub.sync.logitech.com/rally-bar-no-radio/post/collabos-2-2-c-2-2-189-tLftQNJoEa5REYP",
       "device_url": "https://hub.sync.logitech.com/rally-bar-no-radio",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     },
     {
@@ -1091,7 +1070,6 @@
       "notes_url": "https://hub.sync.logitech.com/rallyboard65/post/collabos-2-2-c-2-2-155-Vukl6hOnb6c39VN",
       "device_url": "https://hub.sync.logitech.com/rallyboard65",
       "error": null,
-      "is_new": false,
       "first_seen": "2026-12-06"
     }
   ],
@@ -1108,7 +1086,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/wiring-guidance-for-the-lenovo-core-gen2-compute-12x2s00010-with-5TgBwslRFVeUuqs",
         "released": "2026-11-02",
         "issue_number": "2134",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1122,7 +1099,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-bar-tap-cat5e-kit-in-zoom-rooms-on-android-mode-emits-a-loud-y4eSK31jmtk02sP",
         "released": "2026-11-02",
         "issue_number": "2261",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1136,7 +1112,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-bar-huddle-running-google-meet-on-android-may-experience-a-brief-E7t7J7PHWA7GcIQ",
         "released": "2026-10-02",
         "issue_number": "2158",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1150,7 +1125,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/tap-ip-and-tap-scheduler-unexpectedly-lose-wireless-connection-after-reboot-QB7c7VVSZKTtiEM",
         "released": "2026-09-14",
         "issue_number": "2033",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1164,7 +1138,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/teams-rooms-devices-do-not-enter-power-saving-mode-while-digital-signage-KS40cHdogb2P3ax",
         "released": "2026-08-18",
         "issue_number": "202353",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1178,7 +1151,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/teams-rooms-app-crash-during-admin-agent-856-update-with-digital-signage-wrkXvpEShE0oUcX",
         "released": "2026-08-14",
         "issue_number": "215405",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1192,7 +1164,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/tap-cat5e-stuck-on-purple-logitech-logo-after-teams-rooms-app-update-58HUC3mbUlqqI5d",
         "released": "2026-08-18",
         "issue_number": "2086",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1206,7 +1177,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/google-meet-local-screen-share-may-unexpectedly-end-after-30-seconds-QDFcsgpy9CvXI6q",
         "released": "2026-08-12",
         "issue_number": "2032",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1220,7 +1190,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/sync-cloud-service-outage-uJSap6SC8BhE1zg",
         "released": "2026-07-24",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1234,7 +1203,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/collabos-devices-running-google-meet-on-android-may-experience-sound-rrhpvUecN1On7Pm",
         "released": "2026-07-20",
         "issue_number": "194016",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1248,7 +1216,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/collabos-upgrade-initiated-from-local-network-access-lna-may-falsely-ELUBmcu4kk3wWp1",
         "released": "2026-07-06",
         "issue_number": "204596",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1262,7 +1229,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/collabos-devices-running-google-meet-on-android-may-experience-r03Dd4dZ2sfYD4L",
         "released": "2026-06-18",
         "issue_number": "1938",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1276,7 +1242,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/collabos-devices-running-zoom-rooms-may-display-checking-for-required-AbzLunHbkx9L4UB",
         "released": "2026-05-20",
         "issue_number": "1914",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1290,7 +1255,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/spot-may-exhibit-inconsistent-sensor-performance-VgTvIs5syMj9gG0",
         "released": "2026-05-12",
         "issue_number": "196824",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1304,7 +1268,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/logitech-spot-intermittently-loses-bluetooth-connection-or-pairing-0BifJ2ALdpR67jS",
         "released": "2026-05-07",
         "issue_number": "205710",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1318,7 +1281,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/zoom-rooms-intermittently-does-not-display-meeting-content-on-both-1QyU23RRUPZTOJl",
         "released": "2026-05-01",
         "issue_number": "204696",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1332,7 +1294,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-camera-connected-to-rally-bar-rally-bar-mini-or-roommate-does-not-Hf6UvLryE1I97vk",
         "released": "2026-03-30",
         "issue_number": "1763",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1346,7 +1307,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/collabos-devices-running-google-meet-on-android-may-experience-a-delay-J0xfokIALrxQNRB",
         "released": "2026-03-26",
         "issue_number": "1592",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1360,7 +1320,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/logitech-room-booking-fails-to-re-authenticate-to-microsoft-calendar-9EFzKR16nq1SCzP",
         "released": "2026-03-20",
         "issue_number": "1810",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1374,7 +1333,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/wiring-guidance-for-the-lenovo-core-gen2-compute-12x2s00010-with-rally-jTpof484C3Qw7LQ",
         "released": "2026-03-17",
         "issue_number": "1617",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1388,7 +1346,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/some-collabos-devices-discard-ca-certificates-installed-prior-to-collabos-WXPEunuyZwDIlLA",
         "released": "2026-03-12",
         "issue_number": "200463",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1402,7 +1359,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-bar-and-rally-bar-mini-devices-perform-an-unprompted-update-to-UDkrDxA7v6usSwG",
         "released": "2026-02-27",
         "issue_number": "200934",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1416,7 +1372,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-bar-rally-bar-mini-camera-friendly-name-is-mislabeled-usb-QnUH5mdUVCaT4d0",
         "released": "2026-02-25",
         "issue_number": "199531",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1430,7 +1385,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/tap-cat5e-kit-ui-shifts-to-hdmi-display-when-accessing-mtr-settings-from-JJAOh6Hl41ApbFT",
         "released": "2026-02-19",
         "issue_number": "197517",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1444,7 +1398,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/tap-scheduler-ui-flips-after-updating-to-collabos-2-0-0-D4wo4Ebe6uSF7z0",
         "released": "2026-02-19",
         "issue_number": "1708",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1458,7 +1411,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/tap-cat5e-shows-purple-screen-after-updating-to-teams-rooms-1449-1-0-96-TEsow82cjWygtDp",
         "released": "2026-02-19",
         "issue_number": "174016",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1472,7 +1424,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/logitech-sight-on-collabos-2-0-may-unexpectedly-disconnect-l7T7takOkms1uVf",
         "released": "2026-01-22",
         "issue_number": "189459",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1486,7 +1437,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/zoom-rooms-digital-signage-content-only-appears-on-1-4-of-the-display-hOT4OSxXZkYvI5Q",
         "released": "2026-01-13",
         "issue_number": "1198",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1500,7 +1450,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/collabos-devices-running-google-meet-on-android-may-show-black-screen-due-I1hVvch6ZO201uE",
         "released": "2025-12-12",
         "issue_number": "1578",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1514,7 +1463,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/office-hours-not-applied-after-disabling-power-savings-in-teams-admin-QrTOc6OV0Hsfbo2",
         "released": "2025-12-12",
         "issue_number": "186633",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1528,7 +1476,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/usb-peripherals-may-disconnect-on-hp-g9-mini-pcs-in-mtrow-deployments-Gg4ZKOT1yLalXlb",
         "released": "2025-12-12",
         "issue_number": "1362",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1542,7 +1489,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/crackling-sound-on-rally-bar-huddle-for-google-meet-on-android-wqUJOWRgyyqLHfp",
         "released": "2025-12-02",
         "issue_number": "1546",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1556,7 +1502,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/intermittent-rightsight-2-camera-framing-on-google-meet-on-chromeos-when-GXujUpatdBDRV2A",
         "released": "2025-12-08",
         "issue_number": "1263",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1570,7 +1515,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/default-value-for-rightsight2-camera-mode-is-set-to-group-view---on-call-y9Qx3FDsMgNEUkg",
         "released": "2025-10-17",
         "issue_number": "187857",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1584,7 +1528,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/no-automatic-framing-camera-option-defaults-to-rightsight-2-group-view-6al2zDDbWkPLhKN",
         "released": "2025-12-11",
         "issue_number": "1455",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1598,7 +1541,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/updating-tap-ips-via-teams-admin-center-to-collabos-1-15-132-fails-A2LtbS6niD59Vll",
         "released": "2025-10-16",
         "issue_number": "1446",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1612,7 +1554,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/camera-image-flickering-or-pulsing-in-certain-lighting-conditions-after-ndu1qFRxFLQs7oN",
         "released": "2025-10-09",
         "issue_number": "s: 1219",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1626,7 +1567,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/crackling-sound-during-the-first-google-meet-on-android-meeting-after-waf8fyqIUnLgMW6",
         "released": "2025-10-17",
         "issue_number": "1382",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1640,7 +1580,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/shared-hdmi-content-persists-after-unplugging-hdmi-cable-on-google-meet-KsesVhh4nISXqLv",
         "released": "2025-08-25",
         "issue_number": "153385",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1654,7 +1593,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/erroneous-mic-pod-reconnections-reported-in-sync-for-rally-bar-rally-bar-2GxERNCVECQMkSm",
         "released": "2025-08-18",
         "issue_number": "1167",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1668,7 +1606,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/hdmi-in-listed-incorrectly-as-external-camera-external-2-DGmQHQ7lSiZCilS",
         "released": "2025-08-18",
         "issue_number": "179092",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1682,7 +1619,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/swap-display-setting-fails-when-pushed-via-teams-admin-center-oguwDEMcDe066Te",
         "released": "2025-08-18",
         "issue_number": "1140",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1696,7 +1632,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/auto-framing-cuts-off-participants-on-rally-bar-huddle-with-google-meet-6KjeOvbEQ8eelS7",
         "released": "2025-07-10",
         "issue_number": "169853",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1710,7 +1645,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rightsight-2-auto-framing-does-not-work-on-google-meet-on-chromeos-j63pEIrcAzzt8c4",
         "released": "2025-07-09",
         "issue_number": "1263",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1724,7 +1658,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/touch-functionality-in-certain-conditions-may-stop-working-on-tap-cat5e-e8ejWOf5B8de86S",
         "released": "2025-07-09",
         "issue_number": "1234",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1738,7 +1671,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/video-flickering-in-meet-on-chromeos-room-compute-with-collabos-devices-JeXN4HLp7wNT5cL",
         "released": "2025-08-25",
         "issue_number": "1190",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1752,7 +1684,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/audio-output-via-rally-bar-speakers-stops-on-dell-optiplex-pcs-xTVWwRHYruPTw9V",
         "released": "2025-06-16",
         "issue_number": "1196",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1766,7 +1697,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-bar-and-rally-bar-mini-fail-to-update-from-collabos-1-8-to-latest-OQwO1zI3eE34xik",
         "released": "2025-04-21",
         "issue_number": "1181",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1780,7 +1710,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/roommate-setup-with-multiple-rally-cameras-and-an-external-dsp-fU8iTQLUaMzF0Bc",
         "released": "2025-04-16",
         "issue_number": "112932",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1794,7 +1723,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/set-primary-display-in-device-settings-will-show-a-confirmation-dialog-on-WluuKSFYIokmhDz",
         "released": "2025-03-13",
         "issue_number": "165591",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1808,7 +1736,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/pushing-a-tac-config-profile-with-swap-display-on-will-show-a-ItEZgl7ekd2Ivan",
         "released": "2025-03-13",
         "issue_number": "165821",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1822,7 +1749,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/when-using-hdmi-in-on-tap-room-audio-echos-on-teams-rooms-on-android-ZJhvQI8Fbtpga7O",
         "released": "2025-02-19",
         "issue_number": "161154",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1836,7 +1762,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/devices-fail-to-update-when-updating-via-teams-admin-center-Xd6QtvM8SYGg9Y6",
         "released": "2025-02-14",
         "issue_number": "160510",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1850,7 +1775,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/the-join-button-is-missing-for-teams-meetings-scheduled-through-google-H2AUHcfDchcON4T",
         "released": "2024-11-26",
         "issue_number": "156399",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1864,7 +1788,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-bar-and-rally-bar-mini-in-usb-mode-does-fails-to-update-PYcxmygluGTKZPL",
         "released": "2024-10-21",
         "issue_number": "152240",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1878,7 +1801,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/microphone-not-available-message-is-shown-when-using-zoom-rooms-6-1-0-or-Lw0dde1r9c1DcXF",
         "released": "2024-09-13",
         "issue_number": "149198",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1892,7 +1814,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/limited-camera-modes-on-zoom-rooms-for-windows-VAxzX4T6KuDFvrP",
         "released": "2024-03-07",
         "issue_number": "137504",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1906,7 +1827,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/microphone-audio-loss-when-sharing-content-via-hdmi-in-on-rally-bar-iUMPaL8wjHLHzjw",
         "released": "2024-03-07",
         "issue_number": "138494",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1920,7 +1840,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/microphone-may-stop-functioning-on-rally-bar-rally-bar-mini-running-EIdQfOUykffGpm5",
         "released": "2024-06-05",
         "issue_number": "140419",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1934,7 +1853,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-systems-on-teams-rooms-on-windows-shows-a-your-camera-isn-t-uId1tQvRjqCGqth",
         "released": "2024-06-03",
         "issue_number": "138874",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1948,7 +1866,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/tap-connected-to-rally-bar-rally-bar-mini-and-roommate-in-appliance-dfmdlTCqXPIauQR",
         "released": "2024-05-02",
         "issue_number": "138079",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1962,7 +1879,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/teams-admin-center-shows-video-encoder-hardware-failure-aogiWSfK0t1pjDD",
         "released": "2025-02-12",
         "issue_number": "108454",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1976,7 +1892,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/a-small-number-of-rally-bar-and-rally-bar-mini-devices-in-usb-mode-report-dAEsrmAzUiP7RVg",
         "released": "2024-04-16",
         "issue_number": "134303",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -1990,7 +1905,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/the-test-camera-function-in-the-device-settings-of-rally-bar-huddle-mS1S2Z0lIhl5Kgr",
         "released": "2024-04-06",
         "issue_number": "132046",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2004,7 +1918,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/room-controls-is-not-supported-on-tap-ip-running-collabos-1-11-or-earlier-nhTfUVoTla070BV",
         "released": "2024-02-13",
         "issue_number": "129177",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2018,7 +1931,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/samsung-qmc-displays-flicker-when-used-with-collabos-devices-peyJ5lel4pOUQb8",
         "released": "2024-02-13",
         "issue_number": "127473",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2032,7 +1944,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/device-shows-this-is-embarrasing-message-after-reboot-0TzEjxU79g5VT5z",
         "released": "2024-02-13",
         "issue_number": "127606",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2046,7 +1957,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/low-resolution-video-when-joining-teams-direct-guest-join-call-from-zoom-VV74cb2EuO2ODaz",
         "released": "2024-01-17",
         "issue_number": "125142",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2060,7 +1970,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/peripheral-update-in-progress-screen-displays-in-google-meet-when-HdKc5Q9AxzShxSE",
         "released": "2023-09-01",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2074,7 +1983,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/static-sound-heard-from-rally-bar-s-speaker-in-zoom-rooms-appliance-mode-I5jrMd94qzk2CR9",
         "released": "2023-11-15",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2088,7 +1996,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/content-share-using-hdmi-ingest-has-crackling-sound-in-teams-call-o5xSgyLyZdytXb7",
         "released": "2023-12-13",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2102,7 +2009,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/scribe-content-camera-settings-do-not-persist-after-the-system-enters-M9bBiWIbmAiYQy3",
         "released": "2023-12-13",
         "issue_number": "120047",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2116,7 +2022,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/hdmi--2-shows-cropped-image-during-meeting-on-dual-display-setup-MmmXD5sK5ursumU",
         "released": "2023-12-13",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2130,7 +2035,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/goto-resolve-remote-ui-access---unable-to-wake-up-device-when-in-low-YMInF07yBaOFZeX",
         "released": "2023-11-13",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2144,7 +2048,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/degraded-audio-performance-in-microsoft-teams-rooms-on-windows-using-lnCrt4z1oldrzH1",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2158,7 +2061,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/intermittent-blank-screen-on-logitech-tap-when-using-lenovo-thinksmart-KdGsCIVIsZwj54K",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2172,7 +2074,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/m1-or-m2-macbook-pro-windowserver-process-crashes-and-returns-user-to-n4xKH9VzgWlxVYy",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2186,7 +2087,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-system-camera-cuts-out-briefly-during-calls-then-comes-back-gKqB8jKBSvWpRx9",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2200,7 +2100,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/tap-scheduler-zoom-rooms-ui-fonts-larger-than-normal-Aeq9wjGA0dud85l",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2214,7 +2113,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/on-roommate-after-an-extended-period-of-inactivity-the-camera-on-the-oJ1t1zduCK0kE6n",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2228,7 +2126,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/when-brio-is-connected-to-logi-dock-video-tearing-and-breaks-in-the-zmj6uoGXmeFLdPv",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2242,7 +2139,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/scribe-whiteboard-output-is-blank-when-using-share-button-vOhDyhiTYaCwOfU",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2256,7 +2152,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/install-failed-error-when-installing-sync-bulk-provisioning-package-on-wSrdMApOuXSzQxy",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2270,7 +2165,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-bar-rally-bar-mini-in-byod-mode-will-display-white-blank-screen-92HeMpmXcobJuUS",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2284,7 +2178,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/logitech-device-using-zoom-device-management-is-not-able-to-update-to-ljqGtbVhHzkTr1h",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2298,7 +2191,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/static-noise-is-heard-when-the-system-is-idle-and-not-on-a-call-h7GJtnNYIW1O1l5",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2312,7 +2204,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/microsoft-teams-room-is-unresponsive-to-connected-devices-such-as-IChUsAcVg4SsKJ2",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2326,7 +2217,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/after-nightly-reboot-meetup-audio-becomes-intermittent-device-manager-WNBazagXdPqtaSd",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2340,7 +2230,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/the-teams-loading-screen-shows-a-pop-up-message-you-ll-need-a-new-app-to-H7vDexq4b9ckQIc",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2354,7 +2243,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/black-screen-image-on-the-display-uJonEck6TXaSlUU",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2368,7 +2256,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/poor-video-quality-color-and-or-brightness-are-distorted-abnormal-Z7uWef2XdvzLzx5",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2382,7 +2269,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/no-video-for-far-end-caller-on-microsoft-teams-rooms-C0FHOOsuncEst3s",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2396,7 +2282,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/when-loading-images-and-videos-for-zoom-digital-signage-on-roommate-only-4DnJ0WatC57HCHb",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2410,7 +2295,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-bar-is-no-longer-in-my-meeting-room-in-sync-hQhfXIvtDqFrpTk",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2424,7 +2308,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/the-on-screen-keyboard-disappeared-while-using-the-rally-bar-remote-J5RlYRAwYVLS83F",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2438,7 +2321,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/i-can-t-connect-rally-bar-to-my-hidden-wifi-network-jKSeV4LleHSJlWZ",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2452,7 +2334,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/larger-microsoft-teams-calls-disconnect-mid-call-with-certain-room-setups-RrsfWT0tT8bJr9O",
         "released": "2023-09-01",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2466,7 +2347,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-bar-rally-bar-mini-byod-is-unavailable-after-updating-to-collabos-ltqj4DVOXMV1R9A",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2480,7 +2360,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/rally-camera-is-unusable-when-connected-into-lenovo-core-NZn9IrbS2bkLSDr",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2494,7 +2373,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/devices-can-t-update-via-teams-admin-center-tac-g4SagDAAjRw5vvh",
         "released": "2023-09-01",
         "issue_number": "109696",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2508,7 +2386,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/tap-scheduler-is-not-able-to-login-after-mtr-app-update-2SKBULziN4TKgj0",
         "released": "2023-09-18",
         "issue_number": "93380",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2522,7 +2399,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/microphone-does-not-work-in-teams-direct-guest-join-dgj-call-in-zoom-AaBRCx91BsK0eLx",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2536,7 +2412,6 @@
         "source": "https://hub.sync.logitech.com/known-issues/post/displays-turn-off-when-not-in-an-active-meeting-and-participants-are-sYqJ28vOTYCNtdq",
         "released": "2023-09-18",
         "issue_number": null,
-        "is_new": false,
         "first_seen": "2026-12-06"
       }
     ],
@@ -2550,7 +2425,6 @@
         "workaround": "Update devices to Admin Agent 1.0.0.202610190119 to resolve this. This update can be deployed manually through Teams Admin Center but it will also be deployed quickly using automatic updates to ensure all devices are fixed quickly.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2562,7 +2436,6 @@
         "workaround": "Configure the following time zones in the Pro Management Portal as a workaround until the region specific time zone is available for the device: Alberta (UTC -6): UTC-06:00 Saskatchewan Most of British Columbia (UTC -7): UTC-07:00 Arizona Manitoba (UTC -5): UTC-05:00 Bogota, Lima, Quito, Rio Branco The Northwest Territory (UTC -7): UTC-07:00 Arizona Northwestern Ontario (UTC -5): UTC-05:00 Bogota, Lima, Quito, Rio Branco",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2574,7 +2447,6 @@
         "workaround": "Temporarily disable ad-hoc room reservation using Settings Management in the Pro Management Portal or configure alternative time zones as a workaround until the region specific time zone is resolved: Alberta (UTC -6): UTC-06:00 Saskatchewan Most of British Columbia (UTC -7): UTC-07:00 Arizona Manitoba (UTC -5): UTC-05:00 Bogota, Lima, Quito, Rio Branco The Northwest Territory (UTC -7): UTC-07:00 Arizona Northwestern Ontario (UTC -5): UTC-05:00 Bogota, Lima, Quito, Rio Branco",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2586,7 +2458,6 @@
         "workaround": "Reset the room resource account password to a value that does not include these characters: / ' \\ . < >`, then retry sign-in. This is a temporary mitigation while a full fix is being finalized.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2598,7 +2469,6 @@
         "workaround": "No workaround. Engineering is actively working on a hotfix.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2610,7 +2480,6 @@
         "workaround": "The day zero update mechanism has been updated to push 5.6.301.0 which contains this fix, no IT admin action should be required for new device deployments.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2622,7 +2491,6 @@
         "workaround": "A service side fix has been deployed to resolve this issue, please restart your Teams Rooms on Windows device to pickup the fix.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2634,7 +2502,6 @@
         "workaround": "A new version of Edge WebView2 was released (155.0.4283.60) to resolve this issue across Teams Desktop and Teams Rooms on Windows devices. WebView2 updates automatically on devices so this should replicate quickly. You can check current WebView2 version in this folder on a PC: C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2646,7 +2513,6 @@
         "workaround": "Update the Teams Rooms on Windows app to version 5.7.112.0 or a later supported release. If the issue persists after updating, contact Microsoft Support with the camera model, camera firmware version, and Teams Rooms app version. Consult the camera manufacturer for recommended firmware and model-specific guidance.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2658,7 +2524,6 @@
         "workaround": "Contact the camera manufacturer for guidance on supported firmware updates. As a temporary avoidance measure, admins can disable local PTZ controls and restart the Teams Rooms console. Disabling local PTZ is an avoidance measure and does not resolve the underlying issue.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2670,7 +2535,6 @@
         "workaround": "Use one of the following workarounds to access Windows Settings: Select the Settings option from the Start menu. Uninstall the Teams Rooms app for the affected user. Locate the app on the Start menu, right-click it, and select Uninstall .",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2682,7 +2546,6 @@
         "workaround": "Use a different meeting view than the Front row view.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2694,7 +2557,6 @@
         "workaround": "Leave and rejoin the Teams meeting from the Teams Rooms device.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2706,7 +2568,6 @@
         "workaround": "Switch to Admin mode on your Teams Rooms on Windows device and perform step 3 listed in the Resolution section of USB-connected audio or video devices malfunction when connected to specific Intel-based devices . If the script that you run determines that your device is impacted, perform step 4 to add the registry entry as described.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2718,7 +2579,6 @@
         "workaround": "If your device has proxy settings set for the LocalSystem user, transfer those settings to the system-wide proxy settings that are set and maintained through Mobile Device Management (MDM). Alternatively, you can use the Set-WinInetProxy PowerShell cmdlet to configure the system-wide proxy settings. When you use system-wide proxy settings, they won't be affected when you install Windows feature updates on the device in future.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2730,7 +2590,6 @@
         "workaround": "No workaround is needed. The view of File Explorer disappears automatically when the meeting finishes loading.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2742,7 +2601,6 @@
         "workaround": "No workaround is available at this time.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2754,7 +2612,6 @@
         "workaround": "Turn off proximity join and room remote capabilities on the trusted devices that automatically join a Coordinated meeting.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2766,7 +2623,6 @@
         "workaround": "Contact Microsoft Support for assistance to work around this issue.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2778,7 +2634,6 @@
         "workaround": "To fix the audio quality issue, disable the audio enhancement setting for the attached Teams-certified USB audio device by using the following steps: Select Settings on the Teams Rooms device console. Select Windows Settings , and sign in to the Teams Rooms device as an administrator. Open Control Panel . Select Hardware and Sound > Sound . On the Playback tab, select the affected audio device and then select Properties . Select the Advanced tab. In the Signal Enhancements section, uncheck Enable audio enhancements , and then select OK . Select the Recording tab and repeat steps 5, 6 & 7 for the same audio device Select OK and then close **Control Panel. Restart the Teams Rooms device.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2790,7 +2645,6 @@
         "workaround": "This is expected and will be addressed in a future application release.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2802,7 +2656,6 @@
         "workaround": "Update to Teams Rooms on Android application 1449/1.0.96.2026249711",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2814,7 +2667,6 @@
         "workaround": "Review application versions installed on each device from the Pro Management Portal or on the device itself. Use the Pro Management Portal to force update the Teams Rooms application to the latest release on both devices.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2826,7 +2678,6 @@
         "workaround": "If you need to join a Google Meet meeting before its scheduled start time, use the Join by ID option",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2838,7 +2689,6 @@
         "workaround": "Restart the Teams Rooms on Android device to restore settings menu functionality, this will be resolved in a future release.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2850,7 +2700,6 @@
         "workaround": "No workaround is available at this time.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2862,7 +2711,6 @@
         "workaround": "Use a user license like an E5 to manage ringtones on line keys. There is no workaround to manage ringtones on line keys configured as Call Queues, which always use the default ringtone.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2874,7 +2722,6 @@
         "workaround": "To work around the issue, turn on Conference mode for the call queue. Use the following steps: In the Microsoft Teams admin center, select Call queues . Select Edit a call queue > Call answering . On the Call answering page, toggle the Conference mode button to turn it on.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2886,7 +2733,6 @@
         "workaround": "No workaround is available at this time.",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2898,7 +2744,6 @@
         "workaround": "Configure a ringtone for a line key by using a user license, such as an E5 license instead. Use the following steps: On a touch-enabled device's home screen, select the Line Keys app. On a non-touch enabled device, select an assigned line key. By using your finger, long press on an assigned line key and select Manage Ringtone .",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       },
       {
@@ -2910,7 +2755,6 @@
         "workaround": "Use one of the following workarounds: Change the sign-in mode to UserSignIn by using the Teams IP Phone policy . Re-enable Advanced Calling in the Microsoft Teams admin center . Enable Advanced Calling directly on the device .",
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
-        "is_new": false,
         "first_seen": "2026-12-06"
       }
     ],
@@ -2925,7 +2769,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#custom-home-screen-not-displaying",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2938,7 +2781,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#delay-in-assigning-calendar-resources",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2951,7 +2793,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#time-zone-setting-changes-after-initial-setup",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2964,7 +2805,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#set-up-a-new-meet-hardware-device",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2977,7 +2817,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#voice-actions-temporarily-unavailable",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2990,7 +2829,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#meetings-created-on-a-chromebox-dont-show-dial-in-options",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3003,7 +2841,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#email-addresses-in-meeting-invitations",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3016,7 +2853,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#presentation-tile-stays-pinned-and-muted-when-hdmi-is-disconnected",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3029,7 +2865,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#correct-use-of-a-logitech-scribe-with-a-q-sys-device",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3042,7 +2877,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#using-2-displays-with-lenovo-meet-compute-system",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3055,7 +2889,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#camera-is-getting-muted",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3068,7 +2901,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#mimo-touchscreen-error:-sorry,-this-room-isnt-configured-properly-to-support-hdmi",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3081,7 +2913,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#presenting-to-a-room-fails",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3094,7 +2925,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#hdmi-audio-output-missing-with-chromeos-m150",
         "released": "2026-12-01",
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3107,7 +2937,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#some-samsung-displays-have-inconsistent-cec-behavior",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3120,7 +2949,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#fix-logitech-rally-bar,-rally-bar-mini,-and-rally-bar-huddle-storage-limitation",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3133,7 +2961,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#logitech-rally-bar,-rally-bar-mini,-and-rally-bar-huddle-intermittent-freezing",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3146,7 +2973,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#framing-by-logitech-functionality",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3159,7 +2985,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#lenovo-series-one-camera",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3172,7 +2997,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#audio-settings-reset-after-every-meeting",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3185,7 +3009,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#camera-flickering",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3198,7 +3021,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#touch-controller-display-not-turning-off",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3211,7 +3033,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#series-one-audio-bar-takes-longer-to-connect-than-expected",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3224,7 +3045,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#chromebox-error-message:-chromeos-is-missing-or-damaged",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3237,7 +3057,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#chromebox-might-crash-or-fail-to-start",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3250,7 +3069,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#series-one-board-65-and-desk-27-on-screen-connect-device-button-will-sometimes-not-work",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3263,7 +3081,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#series-one-desk-27-power-saving-and-display-brightening-are-turned-off",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -3276,7 +3093,6 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#asus-chromebox-4:-cant-launch-unsupported-chrome-app",
         "released": null,
-        "is_new": false,
         "first_seen": "2026-12-10"
       }
     ]

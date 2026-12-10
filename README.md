@@ -22,11 +22,10 @@ Service Provider tab.
 - Collects the latest CollabOS version for each device on the Logitech
   CollabOS hub. A device with no version post is stored with `version`
   set to `null` and shown as “not yet published”.
-- Collects Logitech known issues (unresolved and resolved) and Microsoft
-  Teams device known issues.
-- Marks `is_new` and `first_seen` by comparing the new scrape with the
-  previous `data/firmware.json`. A release is new when its version string
-  changes. An issue is new the first time its id appears.
+- Collects Logitech known issues (unresolved and resolved), Microsoft
+  Teams device known issues, and Google Meet hardware known issues.
+- Records `first_seen` as the date a version or issue was first stored.
+  The dashboard does not mark items as new.
 - If a source fails, the last good data for that section is kept and an
   `errors` entry names the failure. The dashboard shows a banner on that
   section.
@@ -160,9 +159,9 @@ known-issues article.
   "releases": [ { "id": "mtr-windows", "name": "Teams Rooms on Windows" } ],
   "collabos": [ { "id": "roommate-changelog-cl8ab1oo", "device": "RoomMate" } ],
   "known_issues": {
-    "logitech": [ { "id": "…", "title": "…", "is_new": false } ],
-    "microsoft": [ { "id": "…", "title": "…", "is_new": false } ],
-    "google": [ { "id": "…", "title": "…", "is_new": false } ]
+    "logitech": [ { "id": "…", "title": "…" } ],
+    "microsoft": [ { "id": "…", "title": "…" } ],
+    "google": [ { "id": "…", "title": "…" } ]
   }
 }
 ```
@@ -184,8 +183,7 @@ known-issues article.
 | `full_versions_note` | Footnote from the source, such as Zoom's app-store note |
 | `history` | Recent releases, newest first, each with `version`, `released` and a short `highlights` list. The dashboard hides the first entry when it is the same version as the card |
 | `source` | Canonical release-notes URL |
-| `is_new` | `true` when `version` changed since the previous run |
-| `first_seen` | Date that version was first recorded |
+| `first_seen` | Date that version was first stored. It is not shown as a new badge |
 | `error` | Set on a single product when its own fetch failed and the last good values were kept |
 
 Teams Rooms on Windows uses the **first row** of Microsoft’s version-history
@@ -207,7 +205,7 @@ is skipped.
 | `released` | Custom `releaseDate` field, otherwise the post’s published date |
 | `notes_url` | Link to that release-notes post |
 | `device_url` | Device space on the Logitech Hub |
-| `is_new` / `first_seen` / `error` | Same rules as releases |
+| `first_seen` / `error` | Same rules as releases |
 
 Some device pages (Rally Bar and Rally Bar Mini) show release notes from
 a shared changelog space. Both rows then carry the same version and notes
@@ -227,5 +225,4 @@ link.
 | `source` | Logitech post, or the Microsoft Learn page |
 | `released` | Logitech release date when present |
 | `issue_number` | Logitech issue number when present |
-| `is_new` | `true` the first time this `id` appears |
-| `first_seen` | Date the issue was first recorded |
+| `first_seen` | Date the issue was first stored. It is not shown as a new badge |

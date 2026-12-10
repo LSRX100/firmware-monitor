@@ -149,7 +149,7 @@ def first_lines(items: list[str], limit: int = 8) -> list[str]:
 
 
 # ---------------------------------------------------------------------------
-# Merge / is_new
+# Merge with the previous snapshot
 # ---------------------------------------------------------------------------
 
 def previous_payload() -> dict[str, Any]:
@@ -165,20 +165,22 @@ def index_by_id(items: list[dict[str, Any]], key: str = "id") -> dict[str, dict[
     return {item[key]: item for item in items if item.get(key)}
 
 
-def mark_release_new(entry: dict[str, Any], old: dict[str, Any] | None) -> dict[str, Any]:
+def mark_release_seen(entry: dict[str, Any], old: dict[str, Any] | None) -> dict[str, Any]:
+    """Record when this version was first stored. Does not flag anything as new."""
     version = entry.get("version")
     changed = bool(version) and (not old or version != old.get("version"))
-    entry["is_new"] = changed
     if changed:
         entry["first_seen"] = today_iso()
     else:
         entry["first_seen"] = (old or {}).get("first_seen") or (today_iso() if version else None)
+    entry.pop("is_new", None)
     return entry
 
 
-def mark_issue_new(entry: dict[str, Any], old: dict[str, Any] | None) -> dict[str, Any]:
-    entry["is_new"] = old is None
+def mark_issue_seen(entry: dict[str, Any], old: dict[str, Any] | None) -> dict[str, Any]:
+    """Keep the date an issue was first stored. Does not flag it as new."""
     entry["first_seen"] = (old or {}).get("first_seen") or today_iso()
+    entry.pop("is_new", None)
     return entry
 
 
@@ -415,7 +417,7 @@ def scrape_collabos(token: str, bm_data: dict[str, Any], previous: list[dict[str
                 if old.get(key) and not entry.get(key):
                     entry[key] = old[key]
             entry["error"] = str(exc)
-        results.append(mark_release_new(entry, prev.get(entry["id"])))
+        results.append(mark_release_seen(entry, prev.get(entry["id"])))
     return results
 
 
@@ -497,7 +499,7 @@ def scrape_logitech_issues(token: str, previous: list[dict[str, Any]]) -> list[d
             "released": parse_loose_date(fields.get("releaseDate")) or parse_loose_date(node.get("publishedAt")),
             "issue_number": body.get("issue_number"),
         }
-        results.append(mark_issue_new(entry, prev.get(entry["id"])))
+        results.append(mark_issue_seen(entry, prev.get(entry["id"])))
     return results
 
 
@@ -745,7 +747,7 @@ def scrape_microsoft_issues(previous: list[dict[str, Any]]) -> list[dict[str, An
                 "status": None,
                 "source": LEARN_ISSUES,
             }
-            results.append(mark_issue_new(entry, prev.get(issue_id)))
+            results.append(mark_issue_seen(entry, prev.get(issue_id)))
     return results
 
 
@@ -829,7 +831,7 @@ def scrape_google_issues(previous: list[dict[str, Any]]) -> list[dict[str, Any]]
             "source": f"{GOOGLE_MEET_ISSUES}#{anchor}" if anchor else GOOGLE_MEET_ISSUES,
             "released": first_date_in_text(description or ""),
         }
-        results.append(mark_issue_new(entry, prev.get(issue_id)))
+        results.append(mark_issue_seen(entry, prev.get(issue_id)))
     if not results:
         raise RuntimeError("Google Meet known-issues page had no issue headings")
     return results
@@ -980,13 +982,13 @@ def main() -> int:
     def load_releases() -> list[dict[str, Any]]:
         items = scrape_microsoft_releases()
         items.append(scrape_zoom_rooms())
-        return [mark_release_new(item, prev_release_map.get(item["id"])) for item in items]
+        return [mark_release_seen(item, prev_release_map.get(item["id"])) for item in items]
 
     releases, releases_err = safe_section("releases", load_releases, prev_releases)
     if releases_err and not releases:
         releases = [
             {"id": item, "name": None, "version": None, "released": None,
-             "highlights": [], "source": None, "is_new": False, "first_seen": None,
+             "highlights": [], "source": None, "first_seen": None,
              "error": releases_err}
             for item in ("mtr-windows", "mtr-android", "teams-panels", "zoom-rooms")
         ]
