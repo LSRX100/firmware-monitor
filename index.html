@@ -344,6 +344,54 @@
       margin: 12px 0 0;
       overflow-wrap: anywhere;
     }
+    .full-versions {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .full-versions caption {
+      caption-side: top;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 4px;
+    }
+    .full-versions tbody {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16px;
+    }
+    .full-versions tr {
+      display: grid;
+      grid-template-columns: minmax(8rem, 1fr) auto;
+      gap: 8px;
+      align-items: baseline;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .full-versions th {
+      font-weight: 600;
+      text-align: left;
+      color: var(--text);
+    }
+    .full-versions td {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .full-versions-note {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    @media (max-width: 700px) {
+      .full-versions tbody { grid-template-columns: 1fr; }
+      .full-versions tr { grid-template-columns: 1fr; }
+      .full-versions td { text-align: left; }
+    }
     .date, .meta, .first-seen { color: var(--text-muted); margin: 2px 0 0; }
     .kicker {
       margin: 12px 0 4px;
@@ -933,6 +981,29 @@
         return button;
       }
 
+      function fullVersionsTable(release) {
+        var rows = release.full_versions;
+        if (!rows || !rows.length) return null;
+        return h(
+          "div",
+          { class: "full-versions-wrap" },
+          h(
+            "table",
+            { class: "full-versions" },
+            h("caption", null, "Full versions"),
+            h("tbody", null, rows.map(function (row) {
+              return h(
+                "tr",
+                null,
+                h("th", { scope: "row" }, row.platform || ""),
+                h("td", null, row.version || "--")
+              );
+            }))
+          ),
+          release.full_versions_note ? h("p", { class: "full-versions-note" }, release.full_versions_note) : null
+        );
+      }
+
       function releaseCard(release) {
         var version = release.version
           ? h("p", { class: "version" }, release.version)
@@ -948,6 +1019,7 @@
           ),
           version,
           h("p", { class: "date" }, formatDate(release.released)),
+          fullVersionsTable(release),
           release.is_new && release.first_seen ? h("p", { class: "first-seen" }, "First recorded " + formatDate(release.first_seen)) : null,
           release.error ? h("p", { class: "inline-note" }, "Last run failed for this product. Showing the last recorded version.") : null,
           highlights(release.highlights),

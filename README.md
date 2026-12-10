@@ -180,6 +180,8 @@ known-issues article.
 | `version` | Latest version as listed by the source |
 | `released` | Date when it can be parsed (`YYYY-MM-DD`, or `YYYY-MM` for a month-only source) |
 | `highlights` | Short list of changes from that release |
+| `full_versions` | Per-platform or per-component versions listed for that release. Each item is `platform` and `version` (`--` when the source shows none). Omitted values are not invented |
+| `full_versions_note` | Footnote from the source, such as Zoom's app-store note |
 | `history` | Recent releases, newest first, each with `version`, `released` and a short `highlights` list. The dashboard hides the first entry when it is the same version as the card |
 | `source` | Canonical release-notes URL |
 | `is_new` | `true` when `version` changed since the previous run |

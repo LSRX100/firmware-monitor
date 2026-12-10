@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T20:05:02+00:00",
+  "generated_at": "2026-12-10T20:23:28+00:00",
   "releases": [
     {
       "id": "mtr-windows",
@@ -19,6 +19,12 @@
             "App update delivery via Pro management portal : Teams Rooms app updates will be distributed exclusively through Pro Management Portal (PMP) and will no longer be available through the Microsoft Store.",
             "Local Pan-tilt-zoom (PTZ) controls : Native PTZ control support for compatible cameras from the in-room console. Feature enablement is complete. Learn more .",
             "AI-powered notes for in-person meetings with Facilitator : Facilitator captures real-time notes and meeting outcomes during in-person meetings. Simply tap to start taking notes, view them on the front-of-room display or touch board, and enter your name to save them for later access in meeting recap. Learn more ."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams Rooms app",
+              "version": "5.7.112.0"
+            }
           ]
         },
         {
@@ -26,6 +32,12 @@
           "released": "2026-10-21",
           "highlights": [
             "Security update for Autopilot and Autologin and One-Time Passcode functionality."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams Rooms app",
+              "version": "5.6.301.0"
+            }
           ]
         },
         {
@@ -33,6 +45,12 @@
           "released": "2026-08-03",
           "highlights": [
             "Support for Windows 25H2: Once this Teams app update is installed, devices running Windows 11 will automatically update to Windows 11 25H2 within approximately 1 week."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams Rooms app",
+              "version": "5.6.210.0"
+            }
           ]
         },
         {
@@ -42,6 +60,12 @@
             "Ad-hoc room reservation : Users can quickly book a meeting room for immediate use, helping to avoid scheduling conflicts and ensure uninterrupted spontaneous meetings. A “Reserve” button appears on the calendar when the room is available. IT admins can control this feature using the “Allow ad hoc room reservation” setting on the Pro management portal. Learn more .",
             "Together mode deprecation : Together Mode view in Teams meetings is deprecated for all Teams clients. Learn more .",
             "Resolved a script launch regression introduced in 5.6.135.0"
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams Rooms app",
+              "version": "5.6.137.0"
+            }
           ]
         },
         {
@@ -53,6 +77,12 @@
             "Enhanced issue detection in Teams Rooms on Windows and auto-remediation with Teams Rooms Pro Management : Enhanced in-room signal detection capabilities that expand beyond existing peripheral monitoring in Pro Management Portal. Teams Rooms on Windows now intelligently assess room audio output quality, black or empty camera output, and that the Teams application is displayed correctly during the nightly maintenance window. Teams Rooms Pro Management automatically remediates these issues through configuration changes or device resets. This ensures users have reliable, ready-to-use meeting rooms, while IT admins benefit from reduced manual troubleshooting and increased uptime. Learn more .",
             "Front of room resolution & display scaling default enforcement: The Teams Rooms application reviews the current front of room display resolution and applies a recommended scaling factor to ensure consistent sized screen elements. A 1920x1080 resolution defaults to 100% scaling and 3840x2160 defaults to 200%, a sliding scale based on those configurations is used for other resolutions. This change will take effect on all devices which have not had the scaling overridden using the Pro Management Portal settings or the XML. Those methods can also be used to override the behavior after this update has been deployed. Learn more .",
             "Changes to how resolution & scaling are configured: Configuring resolution and scaling for a Teams Room device should only be done using the Pro Management Portal settings or XML to ensure a custom configuration is not overridden. The configuration script still functions but may be overridden if settings outside expected parameters are configured. Learn more ."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams Rooms app",
+              "version": "5.6.135.0"
+            }
           ]
         },
         {
@@ -63,6 +93,12 @@
             "Multi-camera view switching : When in a meeting with a Teams Room on Windows configured with multiple cameras, you can switch between the room’s camera views using the participant panel on the console or the video tile controls on a touch board, helping you optimize your view.",
             "Disabled \"Voice Clarity” feature in Windows to resolve and prevent audio processing conflicts. Learn More.",
             "Direct Guest Join with Teams Rooms on Windows and Google Meet : Organizations now have expanded meeting interoperability with two-way Direct Guest Join (DGJ) between Google Meet and Teams meetings. Teams Rooms on Windows devices can join Google Meet meetings and Google Meet devices can join Teams meetings. Users can join with one click through the calendar or by meeting ID. Learn More."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams Rooms app",
+              "version": "5.5.129.0"
+            }
           ]
         },
         {
@@ -74,6 +110,12 @@
             "Browser support for touch boards : Now you can access websites and line-of-business web applications using private browsing mode with Microsoft Edge on Teams Rooms on Windows touch boards, including Surface Hub 3. You can use the browser during meetings or outside of them, and admins can manage browsing policies via Pro Management Portal to ensure a secure and safe browsing experience. Learn more.",
             "Recognition of in-room participants on meeting roster for Teams Rooms with Cloud IntelliFrame : Enrolled in-room participants during scheduled meetings are now recognized and listed in the meeting roster for remote attendees. Available only on Windows-based Teams Rooms using Cloud IntelliFrame. Requires the organization to enable face and voice recognition. Requires in-room participants to enroll with a recognition profile in Teams. Requires a scheduled meeting that lists the participant on the meeting invite.",
             "Manage voice and face recognition for rooms via device settings: To simplify management and reduce configuration friction for voice and face recognition in Microsoft Teams Rooms, we’re introducing new admin-facing settings in the Teams Pro Management Portal. These settings replace PowerShell-based configuration with a more intuitive UI, offering clearer visibility into recognition status across rooms."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams Rooms app",
+              "version": "5.4.210.0"
+            }
           ]
         },
         {
@@ -81,9 +123,22 @@
           "released": "2025-08-12",
           "highlights": [
             "Support for Windows 24H2: Once this Teams app update is installed, devices running Windows 11 will automatically update to Windows 11 24H2 within approximately 1 week."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams Rooms app",
+              "version": "5.3.205.0"
+            }
           ]
         }
       ],
+      "full_versions": [
+        {
+          "platform": "Teams Rooms app",
+          "version": "5.7.112.0"
+        }
+      ],
+      "full_versions_note": null,
       "source": "https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Windows",
       "error": null,
       "is_new": false,
@@ -114,6 +169,12 @@
             "Private chat for organizers and presenters for webinars and structured meetings : When a Teams Rooms on Android is an organizer, co-organizer or presenter in a webinar and structured meeting, you have access to a private chat for event management known as the Event Group. Teams Rooms on Android can switch to view the Event Group chat or Everyone chat (which includes all presenters and attendees).",
             "PowerPoint Live support for webinars and structured meetings : Participants joining webinars and structured meetings from Teams Rooms on Android can view and interact with PowerPoint Live presentations. This provides greater flexibility and accessibility while keeping room participants aligned with the active presentation.",
             "Automatic return to the home screen: After a period of inactivity in any out-of-meeting screen, the device now returns to the home screen automatically, so the next person walking into the room always finds a clean, ready state and can see the room calendar."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.96.2026344105"
+            }
           ]
         },
         {
@@ -124,6 +185,12 @@
             "Resolved an issue where console is stuck on the connecting screen when joining a meeting",
             "Resolved an issue where an incoming call fails to show up on the console.",
             "Resolved an issue where a device may sign out after disconnecting from a cross-cloud meeting."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.96.2026264504"
+            }
           ]
         },
         {
@@ -133,6 +200,12 @@
             "Google Meet for Direct Guest Join: Organizations now have expanded meeting interoperability with two-way Direct Guest Join (DGJ) between Google Meet and Microsoft Teams meetings. User can join with one block through the calendar or by meeting ID. Learn More .",
             "Resolved an issue where the secondary display may appear blank during a meeting on dual-screen setups.",
             "Resolved an issue where mute status may become out of sync."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.96.2026261804"
+            }
           ]
         },
         {
@@ -144,6 +217,12 @@
             "Chat for organizers and presenters in town hall : When a Teams Rooms on Android device is an organizer, co-organizer or presenter in a town hall, you have access to a private chat for event management known as the Event Group. You can also switch to a separate chat with attendees enabling smooth event experiences for all.",
             "SIP/H.323 dialing : Make SIP or H.323 video calls if configured through a supported partner. Learn more .",
             "Resolved an issue where certain devices may still use EWS (Exchange Web Services) for calendaring. Ensure devices are updated to this build or newer prior to disabling EWS within an environment. Also see Microsoft Learn | Deprecation of Exchange Web Services in Exchange Online ."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.96.2026249711"
+            }
           ]
         },
         {
@@ -154,6 +233,12 @@
             "Resolved an issue where HDMI content sharing could fail on certain devices after updating to Teams Rooms on Android version 1449/1.0.96.2026142702.",
             "Resolved an issue where certain devices running could be unable to share HDMI presentations directly from the touch console home screen.",
             "Resolved an issue that could cause devices to enter sleep mode during a Town hall."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.96.2026144512"
+            }
           ]
         },
         {
@@ -165,6 +250,12 @@
             "Improved diagnostic logging to optimize log file management.",
             "Resolved an issue that could cause the display to turn off during a Town hall or webinar.",
             "Resolved a crash that could occur when ending a call."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.96.2026142702"
+            }
           ]
         },
         {
@@ -176,6 +267,12 @@
             "Meeting stage improvements: Multiple enhancements including allowing room users to change remote participants videos from fill frame to fit to frame and vice versa from the contact card, updating the look and feel of the contact card, centering the participants shown on the side tray and bottom tray in Gallery view, showing up to 3 participant avatars in the overflow tile, and other UI polishes.",
             "Open chat panel by default on Gallery view: Chat panel now opens by default with Gallery and Large Gallery. Users can open or close the chat panel with one touch using the chat button which has been moved from the view switcher to the meeting utility bar for ease of discoverability. IT admins can change the chat panel default behavior using a local device setting.",
             "Focus on content view optimization: Content is enlarged and the right pane is closed by default on Focus on content view for an improved content viewing experience. Users can open the chat, notes, or transcript pane on demand."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams Admin Agent",
+              "version": "1.0.0.202606082157"
+            }
           ]
         },
         {
@@ -184,9 +281,22 @@
           "highlights": [
             "Resolved issue:",
             "Resolved an issue which caused Teams Rooms on Android devices not being able to join Teams webinar. Webinar join experience is now restored."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.96.2026100103"
+            }
           ]
         }
       ],
+      "full_versions": [
+        {
+          "platform": "Teams app",
+          "version": "1449/1.0.96.2026344105"
+        }
+      ],
+      "full_versions_note": null,
       "source": "https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Android",
       "error": null,
       "is_new": false,
@@ -206,6 +316,12 @@
           "released": "2026-12-07",
           "highlights": [
             "Includes security and reliability fixes."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.97.2026382710"
+            }
           ]
         },
         {
@@ -214,6 +330,12 @@
           "highlights": [
             "Hide the organizer’s name in the calendar view . Admins can now decide whether the organizer’s name will appear in the calendar. They can toggle the “Show organizer name” setting On or Off in the Pro Management portal or on their local device settings. Depending on the selection, the organizer’s name will either be displayed or hidden in the calendar view. This feature is available with Teams Rooms Pro and Teams Shared Space licenses.",
             "App includes multiple bug fixes and improvements, select ones impacting user experience are: Fixed an issue where device configuration settings could be lost. Settings are now preserved for the same user account after sign-out, device reset, or reprovisioning."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.97.2026369007"
+            }
           ]
         },
         {
@@ -223,6 +345,12 @@
             "Digital signage on Teams panel devices: Similar to how digital signage can be set up on Teams Rooms front-of-room displays, digital signage can be configured for idle Teams panel devices. Configuration is available for tenant-wide and device-specific settings via the Teams Rooms Pro Management portal. The feature supports select third-party digital signage partners like Appspace and XOGO, and is included with a Teams Rooms Pro license or a Teams Shared Space license. See Digital signage with Teams Rooms - Microsoft Teams | Microsoft Learn for more information.",
             "Device settings sync: If a setting is changed at a Teams panel device, the change syncs back to Teams Room Pro Management portal for the following Teams panel devices: AudioCodes RX-PANEL Cisco Room Navigator Jabra Scheduler Logitech Tap Scheduler Neat Pad Poly TC10",
             "Desk hub device support: The experience on Teams panel-based desk hub devices like Logi Dock Flex is updated to work better with Teams bookable desks. This includes guidance directing users to simply connect to the device so Teams app can perform desk auto-reservation. Users not in the tenant can also use the device touch screen to make desk reservations. Desk hub devices continue to require a Teams Shared Space license. See Use Teams desk hub to reserve and manage desks for more information."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.97"
+            }
           ]
         },
         {
@@ -230,6 +358,12 @@
           "released": "2026-07",
           "highlights": [
             "General bug fixes and improvements."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.97"
+            }
           ]
         },
         {
@@ -238,6 +372,12 @@
           "highlights": [
             "Book future meetings directly from Teams panels: You can now make an upcoming meeting reservation from a Teams panel by browsing the calendar on the device and choosing any open time slot through midnight the next day. Add a guest during booking, streamlining ad-hoc scheduling and coordination. Available with Teams Rooms Pro and Shared Space licenses. Settings: Future meeting booking is ON by default, but allowing a guest attendee for future bookings is OFF by default and must be enabled by an admin. Both settings can be configured either on the device or centrally through the Teams Admin Center. For more information, see Book future meetings directly from Teams panels - Microsoft Teams | Microsoft Learn .",
             "Fixes for: Authentication, Integration with DM and broker, and UI bugs."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.97.2026164101"
+            }
           ]
         },
         {
@@ -245,6 +385,12 @@
           "released": "2026-02",
           "highlights": [
             "Fixes for: Calendar connection falls back to the retiring EWS API"
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.97.2025385601"
+            }
           ]
         },
         {
@@ -252,6 +398,12 @@
           "released": "2025-12",
           "highlights": [
             "Fixes for authentication, calendar, custom background, and room features icons."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.97.2025369004"
+            }
           ]
         },
         {
@@ -259,9 +411,22 @@
           "released": "2025-10",
           "highlights": [
             "Fixes and improvements around sign in, enrollment, room release, and UI."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.97.2025364207"
+            }
           ]
         }
       ],
+      "full_versions": [
+        {
+          "platform": "Teams app",
+          "version": "1449/1.0.97.2026382710"
+        }
+      ],
+      "full_versions_note": null,
       "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/devices-release-notes?tabs=panels",
       "error": null,
       "is_new": false,
@@ -285,7 +450,50 @@
             "Platform builds: Windows 7.2.6 (8765), macOS 7.2.6 (14749), Appliances 7.2.6 (11299), iPad 7.2.6 (6248), iPad Controller 7.2.6 (6248), Android Controller 7.2.6 (5859), Windows Attached Controller 7.2.6 (8765), Custom AV Controller 7.2.6 (1461), Zoom for Google Beam 7.2.6 (1565)",
             "Minor bug fixes (Windows / macOS / iOS / iPad / Appliances / iPad Controller / iOS Controller / Web Controller / Android Controller / Windows Attached Controller / Zoom for Google Beam)",
             "Security enhancements (iPad)"
-          ]
+          ],
+          "full_versions": [
+            {
+              "platform": "Windows",
+              "version": "7.2.6 (8765)"
+            },
+            {
+              "platform": "macOS",
+              "version": "7.2.6 (14749)"
+            },
+            {
+              "platform": "Appliances",
+              "version": "7.2.6 (11299)"
+            },
+            {
+              "platform": "iPad*",
+              "version": "7.2.6 (6248)"
+            },
+            {
+              "platform": "iPad Controller*",
+              "version": "7.2.6 (6248)"
+            },
+            {
+              "platform": "Android Controller*",
+              "version": "7.2.6 (5859)"
+            },
+            {
+              "platform": "Windows Attached Controller",
+              "version": "7.2.6 (8765)"
+            },
+            {
+              "platform": "Web Controller",
+              "version": "--"
+            },
+            {
+              "platform": "Custom AV Controller",
+              "version": "7.2.6 (1461)"
+            },
+            {
+              "platform": "Zoom for Google Beam",
+              "version": "7.2.6 (1565)"
+            }
+          ],
+          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
         },
         {
           "version": "7.2.5",
@@ -293,7 +501,50 @@
           "highlights": [
             "Platform builds: Windows 7.2.5 (8613), macOS 7.2.5 (14499), Appliances 7.2.5 (11103), iPad 7.2.5 (6135), iPad Controller 7.2.5 (6135), Android Controller 7.2.5 (5787), Windows Attached Controller 7.2.5 (8613), Web Controller 7.2.5 (3068), Custom AV Controller 7.2.5 (749)",
             "New or enhanced feature (Enhancements to Enhanced Media elevation for non-host Zoom Rooms)"
-          ]
+          ],
+          "full_versions": [
+            {
+              "platform": "Windows",
+              "version": "7.2.5 (8613)"
+            },
+            {
+              "platform": "macOS",
+              "version": "7.2.5 (14499)"
+            },
+            {
+              "platform": "Appliances",
+              "version": "7.2.5 (11103)"
+            },
+            {
+              "platform": "iPad*",
+              "version": "7.2.5 (6135)"
+            },
+            {
+              "platform": "iPad Controller*",
+              "version": "7.2.5 (6135)"
+            },
+            {
+              "platform": "Android Controller*",
+              "version": "7.2.5 (5787)"
+            },
+            {
+              "platform": "Windows Attached Controller",
+              "version": "7.2.5 (8613)"
+            },
+            {
+              "platform": "Web Controller",
+              "version": "7.2.5 (3068)"
+            },
+            {
+              "platform": "Custom AV Controller",
+              "version": "7.2.5 (749)"
+            },
+            {
+              "platform": "Zoom for Google Beam",
+              "version": "--"
+            }
+          ],
+          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
         },
         {
           "version": "7.2.0",
@@ -304,7 +555,50 @@
             "New or enhanced feature (Support for My Notes)",
             "New or enhanced feature (Support for Multiple Companion Devices for Zoom Rooms)",
             "New or enhanced feature (Smart name tag default to ON for cross-account and external participants in new Zoom Rooms)"
-          ]
+          ],
+          "full_versions": [
+            {
+              "platform": "Windows",
+              "version": "7.2.0 (8375)"
+            },
+            {
+              "platform": "macOS",
+              "version": "7.2.0 (14036)"
+            },
+            {
+              "platform": "Appliances",
+              "version": "7.2.0 (4857)"
+            },
+            {
+              "platform": "iPad*",
+              "version": "7.2.0 (5936)"
+            },
+            {
+              "platform": "iPad Controller*",
+              "version": "7.2.0 (5936)"
+            },
+            {
+              "platform": "Android Controller*",
+              "version": "7.2.0 (10762)"
+            },
+            {
+              "platform": "Windows Attached Controller",
+              "version": "7.2.0 (8375)"
+            },
+            {
+              "platform": "Web Controller",
+              "version": "7.2.0 (3044)"
+            },
+            {
+              "platform": "Custom AV Controller",
+              "version": "7.2.0 (699)"
+            },
+            {
+              "platform": "Zoom for Google Beam",
+              "version": "7.2.0 (1260)"
+            }
+          ],
+          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
         },
         {
           "version": "7.1.7",
@@ -312,7 +606,46 @@
           "highlights": [
             "Platform builds: Windows 7.1.7 (8297), macOS 7.1.7 (13891), Appliances 7.1.7 (10689), iPad 7.1.7 (5900)",
             "Security Enhancements and Minor bug fixes (Windows / macOS / iOS / Android)"
-          ]
+          ],
+          "full_versions": [
+            {
+              "platform": "Windows",
+              "version": "7.1.7 (8297)"
+            },
+            {
+              "platform": "macOS",
+              "version": "7.1.7 (13891)"
+            },
+            {
+              "platform": "Appliances",
+              "version": "7.1.7 (10689)"
+            },
+            {
+              "platform": "iPad*",
+              "version": "7.1.7 (5900)"
+            },
+            {
+              "platform": "iPad Controller*",
+              "version": "--"
+            },
+            {
+              "platform": "Android Controller*",
+              "version": "--"
+            },
+            {
+              "platform": "Windows Attached Controller",
+              "version": "--"
+            },
+            {
+              "platform": "Web Controller",
+              "version": "--"
+            },
+            {
+              "platform": "Custom AV Controller",
+              "version": "--"
+            }
+          ],
+          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
         },
         {
           "version": "7.1.6",
@@ -320,7 +653,46 @@
           "highlights": [
             "Platform builds: Windows 7.1.6 (8048)",
             "Minor bug fix (Windows)"
-          ]
+          ],
+          "full_versions": [
+            {
+              "platform": "Windows",
+              "version": "7.1.6 (8048)"
+            },
+            {
+              "platform": "macOS",
+              "version": "--"
+            },
+            {
+              "platform": "Appliances",
+              "version": "--"
+            },
+            {
+              "platform": "iPad*",
+              "version": "--"
+            },
+            {
+              "platform": "iPad Controller*",
+              "version": "--"
+            },
+            {
+              "platform": "Android Controller*",
+              "version": "--"
+            },
+            {
+              "platform": "Windows Attached Controller",
+              "version": "--"
+            },
+            {
+              "platform": "Web Controller",
+              "version": "--"
+            },
+            {
+              "platform": "Custom AV Controller",
+              "version": "--"
+            }
+          ],
+          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
         },
         {
           "version": "7.1.5",
@@ -331,7 +703,50 @@
             "New or enhanced feature (Enhancements to Join from Room for third-party meetings)",
             "New or enhanced feature (Enhancements to hide self-view for Companion Zoom Room clusters)",
             "New or enhanced feature (End of support notification for iOS 14.0 version)"
-          ]
+          ],
+          "full_versions": [
+            {
+              "platform": "Windows",
+              "version": "7.1.5 (8017)"
+            },
+            {
+              "platform": "macOS",
+              "version": "7.1.5 (13403)"
+            },
+            {
+              "platform": "Appliances",
+              "version": "7.1.5 (10317)"
+            },
+            {
+              "platform": "iPad*",
+              "version": "7.1.5 (5619)"
+            },
+            {
+              "platform": "iPad Controller*",
+              "version": "7.1.5 (5619)"
+            },
+            {
+              "platform": "Android Controller*",
+              "version": "7.1.5 (5387)"
+            },
+            {
+              "platform": "Windows Attached Controller",
+              "version": "7.1.5 (8017)"
+            },
+            {
+              "platform": "Web Controller",
+              "version": "7.1.5 (2961)"
+            },
+            {
+              "platform": "Custom AV Controller",
+              "version": "7.1.5 (546)"
+            },
+            {
+              "platform": "Zoom for Google Beam",
+              "version": "7.1.5 (1003)"
+            }
+          ],
+          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
         },
         {
           "version": "7.1.0",
@@ -342,7 +757,46 @@
             "New or enhanced feature (Zoom Rooms QR code for dual-purpose use)",
             "New or enhanced feature (Zoom in and out on shared content in a Zoom Room)",
             "New or enhanced feature (Zoom AI notice reporting)"
-          ]
+          ],
+          "full_versions": [
+            {
+              "platform": "Windows",
+              "version": "7.1.0 (7866)"
+            },
+            {
+              "platform": "macOS",
+              "version": "7.1.0 (13088)"
+            },
+            {
+              "platform": "Appliances",
+              "version": "7.1.0 (10129)"
+            },
+            {
+              "platform": "iPad*",
+              "version": "7.1.0 (5546)"
+            },
+            {
+              "platform": "iPad Controller*",
+              "version": "7.1.0 (5546)"
+            },
+            {
+              "platform": "Android Controller*",
+              "version": "7.1.0 (5267)"
+            },
+            {
+              "platform": "Windows Attached Controller",
+              "version": "7.1.0 (7866)"
+            },
+            {
+              "platform": "Web Controller",
+              "version": "7.1.0 (2945)"
+            },
+            {
+              "platform": "Custom AV Controller",
+              "version": "7.1.0 (523)"
+            }
+          ],
+          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
         },
         {
           "version": "7.0.6",
@@ -350,9 +804,91 @@
           "highlights": [
             "Platform builds: iPad Controller 7.0.6(5401), Android Controller 7.0.6( 5130 )",
             "Resolved an issue where some users received an error when trying to complete an instant booking on a scheduling display (Android Controller)"
-          ]
+          ],
+          "full_versions": [
+            {
+              "platform": "Windows",
+              "version": "--"
+            },
+            {
+              "platform": "macOS",
+              "version": "--"
+            },
+            {
+              "platform": "Appliances",
+              "version": "--"
+            },
+            {
+              "platform": "iPad*",
+              "version": "--"
+            },
+            {
+              "platform": "iPad Controller*",
+              "version": "7.0.6(5401)"
+            },
+            {
+              "platform": "Android Controller*",
+              "version": "7.0.6( 5130 )"
+            },
+            {
+              "platform": "Windows Attached Controller",
+              "version": "--"
+            },
+            {
+              "platform": "Web Controller",
+              "version": "--"
+            },
+            {
+              "platform": "Custom AV Controller",
+              "version": "--"
+            }
+          ],
+          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
         }
       ],
+      "full_versions": [
+        {
+          "platform": "Windows",
+          "version": "7.2.6 (8765)"
+        },
+        {
+          "platform": "macOS",
+          "version": "7.2.6 (14749)"
+        },
+        {
+          "platform": "Appliances",
+          "version": "7.2.6 (11299)"
+        },
+        {
+          "platform": "iPad*",
+          "version": "7.2.6 (6248)"
+        },
+        {
+          "platform": "iPad Controller*",
+          "version": "7.2.6 (6248)"
+        },
+        {
+          "platform": "Android Controller*",
+          "version": "7.2.6 (5859)"
+        },
+        {
+          "platform": "Windows Attached Controller",
+          "version": "7.2.6 (8765)"
+        },
+        {
+          "platform": "Web Controller",
+          "version": "--"
+        },
+        {
+          "platform": "Custom AV Controller",
+          "version": "7.2.6 (1461)"
+        },
+        {
+          "platform": "Zoom for Google Beam",
+          "version": "7.2.6 (1565)"
+        }
+      ],
+      "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download.",
       "source": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0063542",
       "error": null,
       "is_new": false,
@@ -2389,7 +2925,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#custom-home-screen-not-displaying",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2402,7 +2938,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#delay-in-assigning-calendar-resources",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2415,7 +2951,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#time-zone-setting-changes-after-initial-setup",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2428,7 +2964,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#set-up-a-new-meet-hardware-device",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2441,7 +2977,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#voice-actions-temporarily-unavailable",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2454,7 +2990,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#meetings-created-on-a-chromebox-dont-show-dial-in-options",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2467,7 +3003,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#email-addresses-in-meeting-invitations",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2480,7 +3016,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#presentation-tile-stays-pinned-and-muted-when-hdmi-is-disconnected",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2493,7 +3029,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#correct-use-of-a-logitech-scribe-with-a-q-sys-device",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2506,7 +3042,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#using-2-displays-with-lenovo-meet-compute-system",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2519,7 +3055,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#camera-is-getting-muted",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2532,7 +3068,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#mimo-touchscreen-error:-sorry,-this-room-isnt-configured-properly-to-support-hdmi",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2545,7 +3081,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#presenting-to-a-room-fails",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2558,7 +3094,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#hdmi-audio-output-missing-with-chromeos-m150",
         "released": "2026-12-01",
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2571,7 +3107,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#some-samsung-displays-have-inconsistent-cec-behavior",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2584,7 +3120,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#fix-logitech-rally-bar,-rally-bar-mini,-and-rally-bar-huddle-storage-limitation",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2597,7 +3133,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#logitech-rally-bar,-rally-bar-mini,-and-rally-bar-huddle-intermittent-freezing",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2610,7 +3146,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#framing-by-logitech-functionality",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2623,7 +3159,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#lenovo-series-one-camera",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2636,7 +3172,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#audio-settings-reset-after-every-meeting",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2649,7 +3185,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#camera-flickering",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2662,7 +3198,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#touch-controller-display-not-turning-off",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2675,7 +3211,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#series-one-audio-bar-takes-longer-to-connect-than-expected",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2688,7 +3224,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#chromebox-error-message:-chromeos-is-missing-or-damaged",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2701,7 +3237,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#chromebox-might-crash-or-fail-to-start",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2714,7 +3250,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#series-one-board-65-and-desk-27-on-screen-connect-device-button-will-sometimes-not-work",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2727,7 +3263,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#series-one-desk-27-power-saving-and-display-brightening-are-turned-off",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       },
       {
@@ -2740,7 +3276,7 @@
         "status": null,
         "source": "https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware#asus-chromebox-4:-cant-launch-unsupported-chrome-app",
         "released": null,
-        "is_new": true,
+        "is_new": false,
         "first_seen": "2026-12-10"
       }
     ]

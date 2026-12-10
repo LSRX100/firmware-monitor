@@ -550,6 +550,52 @@ def highlights_after_heading(heading, stop_tags: tuple[str, ...] = ("h2", "h3"))
     return first_lines(items)
 
 
+COMPONENT_VERSION_RE = re.compile(
+    r"(Teams Rooms app|Teams Admin Agent|Company Portal|Microsoft Authenticator|OEM agent|Teams app)"
+    r"(?:\s+version)?\s*[:\-]?\s*([0-9]+(?:[./][0-9A-Za-z]+)+)",
+    re.I,
+)
+
+
+def component_label(raw: str) -> str:
+    key = re.sub(r"\s+", " ", raw).strip().lower()
+    labels = {
+        "teams rooms app": "Teams Rooms app",
+        "teams admin agent": "Teams Admin Agent",
+        "company portal": "Company Portal",
+        "microsoft authenticator": "Microsoft Authenticator",
+        "oem agent": "OEM agent",
+        "teams app": "Teams app",
+    }
+    return labels.get(key, raw.strip())
+
+
+def component_versions(text: str, fallback_label: str, fallback_version: str | None) -> list[dict[str, str]]:
+    """Versions explicitly named in a release note. Never invents a number."""
+    found: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for matched in COMPONENT_VERSION_RE.finditer(text or ""):
+        label = component_label(matched.group(1))
+        if label.lower() in seen:
+            continue
+        seen.add(label.lower())
+        found.append({"platform": label, "version": matched.group(2)})
+    if not found and fallback_version:
+        found.append({"platform": fallback_label, "version": fallback_version})
+    return found
+
+
+def release_block_text(heading, stop_tags: tuple[str, ...] = ("h2", "h3")) -> str:
+    chunks = [text_of(heading)]
+    for sibling in heading.next_siblings:
+        name = getattr(sibling, "name", None)
+        if name in stop_tags:
+            break
+        if name:
+            chunks.append(text_of(sibling))
+    return "\n".join(chunk for chunk in chunks if chunk)
+
+
 def parse_mtr_tab(soup: BeautifulSoup, tab: str, product_id: str, name: str, source: str) -> dict[str, Any]:
     section = soup.find("section", id=f"tabpanel_1_{tab}") or soup.find("section", attrs={"data-tab": tab})
     if section is None:
@@ -559,20 +605,26 @@ def parse_mtr_tab(soup: BeautifulSoup, tab: str, product_id: str, name: str, sou
     if not rows:
         raise RuntimeError(f"No version-history rows in the {tab} tab")
     version, released_raw = rows[0][0], (rows[0][1] if len(rows[0]) > 1 else None)
+    app_label = "Teams app" if tab == "Android" else "Teams Rooms app"
     highlights: list[str] = []
     history: list[dict[str, Any]] = []
+    current_block = ""
     for heading in section.find_all("h3"):
         heading_text = text_of(heading)
+        block = release_block_text(heading)
         matched = re.match(r"^(.+?)\s*\(([^)]+)\)\s*$", heading_text)
         if matched and len(history) < HISTORY_LIMIT:
             notes = highlights_after_heading(heading, stop_tags=("h2", "h3"))
+            hist_version = matched.group(1).strip()
             history.append({
-                "version": matched.group(1).strip(),
+                "version": hist_version,
                 "released": parse_loose_date(matched.group(2)),
                 "highlights": first_lines(notes, limit=5),
+                "full_versions": component_versions(block, app_label, hist_version),
             })
         if heading_text.startswith(version):
             highlights = highlights_after_heading(heading, stop_tags=("h2", "h3"))
+            current_block = block
     return {
         "id": product_id,
         "name": name,
@@ -580,6 +632,8 @@ def parse_mtr_tab(soup: BeautifulSoup, tab: str, product_id: str, name: str, sou
         "released": parse_loose_date(released_raw),
         "highlights": highlights,
         "history": history,
+        "full_versions": component_versions(current_block, app_label, version),
+        "full_versions_note": None,
         "source": source,
         "error": None,
     }
@@ -603,10 +657,12 @@ def panel_release_from_heading(heading, highlight_limit: int = 8) -> dict[str, A
                 highlights.append(txt)
         if name in {"ul", "ol"}:
             highlights.extend(list_items(sibling))
+    block = release_block_text(heading, stop_tags=("h2",))
     return {
         "version": version,
         "released": parse_loose_date(month),
         "highlights": first_lines(highlights, limit=highlight_limit),
+        "full_versions": component_versions(block, "Teams app", version),
     }
 
 
@@ -626,6 +682,8 @@ def parse_panels_tab(soup: BeautifulSoup) -> dict[str, Any]:
         "released": current["released"],
         "highlights": current["highlights"],
         "history": history,
+        "full_versions": current.get("full_versions") or [],
+        "full_versions_note": None,
         "source": LEARN_PANELS,
         "error": None,
     }
@@ -787,6 +845,8 @@ def parse_zoom_dated_release(date_heading) -> dict[str, Any]:
     platforms: dict[str, str] = {}
     highlights: list[str] = []
     version = None
+    full_versions: list[dict[str, str]] = []
+    footnote = None
     for sibling in date_heading.next_siblings:
         name = getattr(sibling, "name", None)
         if name in {"h2", "h3"}:
@@ -802,8 +862,13 @@ def parse_zoom_dated_release(date_heading) -> dict[str, Any]:
             rows = table_rows(table)
             if headers and "Windows" in headers and rows:
                 for idx, header in enumerate(headers):
-                    if idx < len(rows[0]) and rows[0][idx] and rows[0][idx] != "--":
-                        platforms[header.rstrip("*")] = rows[0][idx]
+                    label = header.strip()
+                    if not label:
+                        continue
+                    cell = rows[0][idx].strip() if idx < len(rows[0]) and rows[0][idx] else ""
+                    full_versions.append({"platform": label, "version": cell or "--"})
+                    if cell and cell != "--":
+                        platforms[header.rstrip("*")] = cell
                 version = platforms.get("Windows") or next(iter(platforms.values()), None)
                 # Prefer the bare marketing version (7.2.6) plus build in highlights.
                 if version and "(" in version:
@@ -826,10 +891,16 @@ def parse_zoom_dated_release(date_heading) -> dict[str, Any]:
                         plats = [ln.strip() for ln in tds[1].get_text().splitlines() if ln.strip()]
                     plat_line = " / ".join(plats)
                     highlights.append(f"{desc} ({plat_line})" if plat_line else desc)
+        elif name == "p" and footnote is None:
+            note = text_of(sibling)
+            if note.startswith("*"):
+                footnote = note
     return {
         "version": version,
         "released": released,
         "highlights": first_lines(highlights, limit=10),
+        "full_versions": full_versions,
+        "full_versions_note": footnote,
     }
 
 
@@ -876,6 +947,8 @@ def scrape_zoom_rooms() -> dict[str, Any]:
         "released": current["released"],
         "highlights": current["highlights"],
         "history": history,
+        "full_versions": current.get("full_versions") or [],
+        "full_versions_note": current.get("full_versions_note"),
         "source": ZOOM_ROOMS,
         "error": None,
     }
