@@ -1069,7 +1069,8 @@
         return wrap;
       }
 
-      function issueArticle(issue, titleTag) {
+      function issueArticle(issue, titleTag, showNew) {
+        if (showNew == null) showNew = true;
         var meta = [];
         if (issue.product && issue.product !== issue.platform) meta.push(issue.product);
         if (issue.platform && issue.product !== issue.platform) meta.push(issue.platform);
@@ -1086,7 +1087,7 @@
         return h(
           "article",
           { class: "issue" },
-          h("div", { class: "issue-head" }, h(titleTag, null, issue.title || "Untitled issue"), issue.is_new ? badge() : null),
+          h("div", { class: "issue-head" }, h(titleTag, null, issue.title || "Untitled issue"), showNew && issue.is_new ? badge() : null),
           h("div", { class: "chips" }, chip(issue.status)),
           metaNode,
           issue.is_new && issue.first_seen ? h("p", { class: "first-seen" }, "First recorded " + formatDate(issue.first_seen)) : null,
@@ -1298,7 +1299,7 @@
               "div",
               { class: "group" },
               h("h3", { class: "group-title" }, name, h("span", { class: "count" }, String(group.length))),
-              group.map(function (item) { return issueArticle(item, "h4"); })
+              group.map(function (item) { return issueArticle(item, "h4", false); })
             ));
           });
           list.replaceChildren.apply(list, blocks);
