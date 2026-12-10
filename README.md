@@ -11,7 +11,7 @@ Logitech known issues and Microsoft known issues. The address hash
 keeps the selected tab, so a reload or a shared link opens the same
 one. `#microsoft` and `#zoom` open the Service Provider tab.
 
-**Dashboard:** <https://luca-simoneruspantini.github.io/firmware-monitor/>
+**Dashboard:** <https://lsrx100.github.io/firmware-monitor/>
 
 ## What it does
 
@@ -88,7 +88,7 @@ by a relative path.
 If you open `index.html` directly from disk (`file://`), the relative
 fetch cannot run, and the page falls back to the published copy:
 
-`https://raw.githubusercontent.com/luca-simoneruspantini/firmware-monitor/main/data/firmware.json`
+`https://raw.githubusercontent.com/LSRX100/firmware-monitor/main/data/firmware.json`
 
 `dashboard.html` redirects to `index.html`.
 
