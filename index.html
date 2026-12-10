@@ -226,7 +226,6 @@
     .refresh-status.is-ok { color: var(--success); }
     .refresh-status.is-progress { color: #7d8590; }
     .refresh-alt { margin: 2px 0 0; font-size: 14px; }
-    #service-provider-heading { margin: 0 0 4px; }
     .tablist {
       display: flex;
       flex-wrap: wrap;
@@ -307,9 +306,6 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
-    }
-    @media (min-width: 800px) {
-      .cards { grid-template-columns: 1fr 1fr; }
     }
     .card {
       padding: 0 0 12px;
@@ -694,18 +690,15 @@
   </header>
   <main id="main">
     <div class="wrap">
-      <h2 id="service-provider-heading">Service Provider</h2>
-      <div role="tablist" class="tablist" id="provider-tabs" aria-labelledby="service-provider-heading">
+      <div role="tablist" class="tablist" id="provider-tabs" aria-label="Sections">
         <button type="button" role="tab" id="tab-collabos" data-tab="collabos" aria-controls="panel-collabos" aria-selected="true" tabindex="0">CollabOS</button>
-        <button type="button" role="tab" id="tab-microsoft" data-tab="microsoft" aria-controls="panel-microsoft" aria-selected="false" tabindex="-1">Microsoft</button>
-        <button type="button" role="tab" id="tab-zoom" data-tab="zoom" aria-controls="panel-zoom" aria-selected="false" tabindex="-1">Zoom</button>
+        <button type="button" role="tab" id="tab-service-provider" data-tab="service-provider" aria-controls="panel-service-provider" aria-selected="false" tabindex="-1">Service Provider</button>
         <button type="button" role="tab" id="tab-logitech-issues" data-tab="logitech-issues" aria-controls="panel-logitech-issues" aria-selected="false" tabindex="-1">Logitech known issues</button>
         <button type="button" role="tab" id="tab-microsoft-issues" data-tab="microsoft-issues" aria-controls="panel-microsoft-issues" aria-selected="false" tabindex="-1">Microsoft known issues</button>
       </div>
       <p id="load-state">Loading the latest snapshot…</p>
       <div id="panel-collabos" role="tabpanel" data-tab="collabos" aria-labelledby="tab-collabos"></div>
-      <div id="panel-microsoft" role="tabpanel" data-tab="microsoft" aria-labelledby="tab-microsoft" hidden></div>
-      <div id="panel-zoom" role="tabpanel" data-tab="zoom" aria-labelledby="tab-zoom" hidden></div>
+      <div id="panel-service-provider" role="tabpanel" data-tab="service-provider" aria-labelledby="tab-service-provider" hidden></div>
       <div id="panel-logitech-issues" role="tabpanel" data-tab="logitech-issues" aria-labelledby="tab-logitech-issues" hidden></div>
       <div id="panel-microsoft-issues" role="tabpanel" data-tab="microsoft-issues" aria-labelledby="tab-microsoft-issues" hidden></div>
     </div>
@@ -1262,17 +1255,22 @@
         return section;
       }
 
-      var TAB_IDS = ["collabos", "microsoft", "zoom", "logitech-issues", "microsoft-issues"];
+      var TAB_IDS = ["collabos", "service-provider", "logitech-issues", "microsoft-issues"];
       var TAB_TITLES = {
         collabos: "CollabOS",
-        microsoft: "Microsoft",
-        zoom: "Zoom",
+        "service-provider": "Service Provider",
         "logitech-issues": "Logitech known issues",
         "microsoft-issues": "Microsoft known issues"
       };
 
       function tabFromHash() {
         var raw = (location.hash || "").replace(/^#/, "").replace(/^\/+/, "").replace(/\/+$/, "");
+        if (raw === "microsoft" || raw === "zoom") {
+          if (location.hash !== "#service-provider") {
+            history.replaceState(null, "", location.pathname + location.search + "#service-provider");
+          }
+          return "service-provider";
+        }
         return TAB_IDS.indexOf(raw) === -1 ? "collabos" : raw;
       }
 
@@ -1301,18 +1299,20 @@
         document.getElementById("updated").textContent = formatUpdated(data.generated_at);
         document.getElementById("load-state").hidden = true;
         document.getElementById("panel-collabos").replaceChildren(collabosSection(collabos, errors.logitech || null));
-        document.getElementById("panel-microsoft").replaceChildren(versionPanel(
-          "Microsoft",
-          "Teams Rooms on Windows, Teams Rooms on Android and Teams panels.",
-          releases,
-          ["mtr-windows", "mtr-android", "teams-panels"]
-        ));
-        document.getElementById("panel-zoom").replaceChildren(versionPanel(
-          "Zoom",
-          "Zoom Rooms.",
-          releases,
-          ["zoom-rooms"]
-        ));
+        document.getElementById("panel-service-provider").replaceChildren(
+          versionPanel(
+            "Microsoft",
+            "Teams Rooms on Windows, Teams Rooms on Android and Teams panels.",
+            releases,
+            ["mtr-windows", "mtr-android", "teams-panels"]
+          ),
+          versionPanel(
+            "Zoom",
+            "Zoom Rooms.",
+            releases,
+            ["zoom-rooms"]
+          )
+        );
         document.getElementById("panel-logitech-issues").replaceChildren(logiSection(known.logitech || [], errors.logitech || null));
         document.getElementById("panel-microsoft-issues").replaceChildren(msSection(known.microsoft || [], errors.microsoft_known_issues || null));
         showTab(tabFromHash(), true);
