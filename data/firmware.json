@@ -1,17 +1,32 @@
 {
-  "generated_at": "2026-12-10T22:00:06+00:00",
+  "generated_at": "2026-12-11T22:56:15+00:00",
   "releases": [
     {
       "id": "mtr-windows",
       "name": "Teams Rooms on Windows",
-      "version": "5.7.112.0",
-      "released": "2026-09-28",
+      "version": "5.7.208.0",
+      "released": "2026-12-10",
       "highlights": [
-        "App update delivery via Pro management portal : Teams Rooms app updates will be distributed exclusively through Pro Management Portal (PMP) and will no longer be available through the Microsoft Store.",
-        "Local Pan-tilt-zoom (PTZ) controls : Native PTZ control support for compatible cameras from the in-room console. Feature enablement is complete. Learn more .",
-        "AI-powered notes for in-person meetings with Facilitator : Facilitator captures real-time notes and meeting outcomes during in-person meetings. Simply tap to start taking notes, view them on the front-of-room display or touch board, and enter your name to save them for later access in meeting recap. Learn more ."
+        "Resolved issues:",
+        "Resolved an issue which restricted configuring multiple startup pages on Edge browser.",
+        "Resolved an issue which impacted reliability of Autologin credential retrieval for Autopilot + Autologin."
       ],
       "history": [
+        {
+          "version": "5.7.208.0",
+          "released": "2026-12-10",
+          "highlights": [
+            "Resolved issues:",
+            "Resolved an issue which restricted configuring multiple startup pages on Edge browser.",
+            "Resolved an issue which impacted reliability of Autologin credential retrieval for Autopilot + Autologin."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams Rooms app",
+              "version": "5.7.208.0"
+            }
+          ]
+        },
         {
           "version": "5.7.112.0",
           "released": "2026-09-28",
@@ -117,31 +132,18 @@
               "version": "5.4.210.0"
             }
           ]
-        },
-        {
-          "version": "5.3.205.0",
-          "released": "2025-08-12",
-          "highlights": [
-            "Support for Windows 24H2: Once this Teams app update is installed, devices running Windows 11 will automatically update to Windows 11 24H2 within approximately 1 week."
-          ],
-          "full_versions": [
-            {
-              "platform": "Teams Rooms app",
-              "version": "5.3.205.0"
-            }
-          ]
         }
       ],
       "full_versions": [
         {
           "platform": "Teams Rooms app",
-          "version": "5.7.112.0"
+          "version": "5.7.208.0"
         }
       ],
       "full_versions_note": null,
       "source": "https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Windows",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-11"
     },
     {
       "id": "mtr-android",
