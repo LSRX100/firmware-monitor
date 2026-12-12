@@ -700,22 +700,6 @@
       margin-top: 16px;
     }
 
-    .site-footer {
-      background: var(--canvas);
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 12px;
-    }
-    .site-footer .wrap { padding: 24px 0 32px; }
-    .site-footer h2 {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      margin: 16px 0 4px;
-    }
-    .site-footer ul { margin: 0; padding-left: 1.2rem; }
-    .site-footer li { margin: 4px 0; }
-
     @media (max-width: 700px) {
       .devices thead {
         position: absolute;
@@ -759,7 +743,7 @@
     }
     @media print {
       .theme-btn, .refresh-btn, .refresh-status, .refresh-alt, .sources-btn, dialog, .skip, .tablist, .text-btn, .toolbar { display: none !important; }
-      body, .site-header, .site-footer, .card, .panel, .workaround { background: #fff; color: #000; }
+      body, .site-header, .card, .panel, .workaround { background: #fff; color: #000; }
       .site-header, .site-header h1, .site-header a, .updated { color: #000; background: #fff; }
       .card, .issue, table.devices tr { break-inside: avoid; }
       a { color: #000; }
@@ -809,22 +793,6 @@
       <div id="panel-google-issues" role="tabpanel" data-tab="google-issues" aria-labelledby="tab-google-issues" hidden></div>
     </div>
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <p><a href="https://github.com/LSRX100/firmware-monitor">Firmware monitor on GitHub</a></p>
-      <h2>Sources</h2>
-      <ul>
-        <li><a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Windows">Teams Rooms on Windows release notes</a></li>
-        <li><a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Android">Teams Rooms on Android release notes</a></li>
-        <li><a href="https://learn.microsoft.com/en-us/microsoftteams/devices/devices-release-notes?tabs=panels">Teams panels release notes</a></li>
-        <li><a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0063542">Zoom Rooms release notes</a></li>
-        <li><a href="https://hub.sync.logitech.com/collabos">Logitech CollabOS</a></li>
-        <li><a href="https://hub.sync.logitech.com/known-issues">Logitech known issues</a></li>
-        <li><a href="https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues">Microsoft Teams devices known issues</a></li>
-        <li><a href="https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware">Google Meet hardware known issues</a></li>
-      </ul>
-    </div>
-  </footer>
   <dialog id="sources-dialog" aria-labelledby="sources-dialog-title">
     <div class="history-head">
       <h2 id="sources-dialog-title">Sources</h2>
