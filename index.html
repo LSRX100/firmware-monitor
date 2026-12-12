@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Daily firmware and known-issues monitor for Teams Rooms, Zoom Rooms and Logitech CollabOS.">
-  <title>Firmware monitor</title>
+  <title>Firmware Monitor</title>
   <script>
     (function () {
       try {
@@ -728,7 +728,7 @@
       <div class="header-top">
         <div class="brand">
           <div class="mark" aria-hidden="true">FM</div>
-          <h1>Firmware monitor</h1>
+          <h1>Firmware Monitor</h1>
         </div>
         <div class="header-actions">
           <button type="button" class="refresh-btn" id="refresh-now">Refresh now</button>
@@ -1421,7 +1421,7 @@
         document.querySelectorAll("[role='tabpanel']").forEach(function (panel) {
           panel.hidden = panel.getAttribute("data-tab") !== id;
         });
-        document.title = TAB_TITLES[id] + " · Firmware monitor";
+        document.title = TAB_TITLES[id] + " · Firmware Monitor";
         if (!fromHash) {
           var next = "#" + id;
           if (location.hash !== next) location.hash = next;
