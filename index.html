@@ -247,11 +247,49 @@
         flex-basis: 100%;
       }
     }
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin: 0 0 16px;
+    }
     .tablist {
       display: flex;
       flex-wrap: wrap;
-      border-bottom: 1px solid var(--border);
-      margin: 0 0 16px;
+      flex: 1 1 auto;
+      min-width: 0;
+      border-bottom: 0;
+      margin: 0;
+    }
+    .sources-btn {
+      flex: 0 0 auto;
+      margin: 0 0 6px auto;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      border: 1px solid var(--btn-border);
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      box-shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
+      cursor: pointer;
+    }
+    .sources-btn:hover { background: var(--btn-hover); }
+    .sources-list, .sources-list ul { list-style: none; margin: 0; padding: 0; }
+    .sources-list h3 {
+      margin: 12px 0 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .sources-list li { margin: 4px 0; }
+    .sources-close {
+      padding: 0 8px;
+      font-size: 18px;
+      line-height: 1;
     }
     .tablist [role="tab"] {
       appearance: none;
@@ -720,7 +758,7 @@
       html { scroll-behavior: auto; }
     }
     @media print {
-      .theme-btn, .refresh-btn, .refresh-status, .refresh-alt, dialog, .skip, .tablist, .text-btn, .toolbar { display: none !important; }
+      .theme-btn, .refresh-btn, .refresh-status, .refresh-alt, .sources-btn, dialog, .skip, .tablist, .text-btn, .toolbar { display: none !important; }
       body, .site-header, .site-footer, .card, .panel, .workaround { background: #fff; color: #000; }
       .site-header, .site-header h1, .site-header a, .updated { color: #000; background: #fff; }
       .card, .issue, table.devices tr { break-inside: avoid; }
@@ -753,12 +791,15 @@
   </header>
   <main id="main">
     <div class="wrap">
-      <div role="tablist" class="tablist" id="provider-tabs" aria-label="Sections">
-        <button type="button" role="tab" id="tab-collabos" data-tab="collabos" aria-controls="panel-collabos" aria-selected="true" tabindex="0">CollabOS</button>
-        <button type="button" role="tab" id="tab-service-provider" data-tab="service-provider" aria-controls="panel-service-provider" aria-selected="false" tabindex="-1">Service Provider</button>
-        <button type="button" role="tab" id="tab-logitech-issues" data-tab="logitech-issues" aria-controls="panel-logitech-issues" aria-selected="false" tabindex="-1">Logitech known issues</button>
-        <button type="button" role="tab" id="tab-microsoft-issues" data-tab="microsoft-issues" aria-controls="panel-microsoft-issues" aria-selected="false" tabindex="-1">Microsoft known issues</button>
-        <button type="button" role="tab" id="tab-google-issues" data-tab="google-issues" aria-controls="panel-google-issues" aria-selected="false" tabindex="-1">Google Meet known issues</button>
+      <div class="tab-row">
+        <div role="tablist" class="tablist" id="provider-tabs" aria-label="Sections">
+          <button type="button" role="tab" id="tab-collabos" data-tab="collabos" aria-controls="panel-collabos" aria-selected="true" tabindex="0">CollabOS</button>
+          <button type="button" role="tab" id="tab-service-provider" data-tab="service-provider" aria-controls="panel-service-provider" aria-selected="false" tabindex="-1">Service Provider</button>
+          <button type="button" role="tab" id="tab-logitech-issues" data-tab="logitech-issues" aria-controls="panel-logitech-issues" aria-selected="false" tabindex="-1">Logitech known issues</button>
+          <button type="button" role="tab" id="tab-microsoft-issues" data-tab="microsoft-issues" aria-controls="panel-microsoft-issues" aria-selected="false" tabindex="-1">Microsoft known issues</button>
+          <button type="button" role="tab" id="tab-google-issues" data-tab="google-issues" aria-controls="panel-google-issues" aria-selected="false" tabindex="-1">Google Meet known issues</button>
+        </div>
+        <button type="button" class="sources-btn" id="sources-open" aria-haspopup="dialog">Sources</button>
       </div>
       <p id="load-state">Loading the latest snapshot…</p>
       <div id="panel-collabos" role="tabpanel" data-tab="collabos" aria-labelledby="tab-collabos"></div>
@@ -784,6 +825,44 @@
       </ul>
     </div>
   </footer>
+  <dialog id="sources-dialog" aria-labelledby="sources-dialog-title">
+    <div class="history-head">
+      <h2 id="sources-dialog-title">Sources</h2>
+      <button type="button" class="theme-btn sources-close" id="sources-close" aria-label="Close">×</button>
+    </div>
+    <div class="history-body">
+      <ul class="sources-list">
+        <li>
+          <h3>Microsoft</h3>
+          <ul>
+            <li><a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Windows" target="_blank" rel="noopener noreferrer">Teams Rooms on Windows</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Android" target="_blank" rel="noopener noreferrer">Teams Rooms on Android</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/microsoftteams/devices/devices-release-notes?tabs=panels" target="_blank" rel="noopener noreferrer">Teams panels</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues" target="_blank" rel="noopener noreferrer">Microsoft known issues</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3>Zoom</h3>
+          <ul>
+            <li><a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0063542" target="_blank" rel="noopener noreferrer">Zoom Rooms</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3>Logitech</h3>
+          <ul>
+            <li><a href="https://hub.sync.logitech.com/collabos" target="_blank" rel="noopener noreferrer">Logitech CollabOS</a></li>
+            <li><a href="https://hub.sync.logitech.com/known-issues" target="_blank" rel="noopener noreferrer">Logitech known issues</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3>Google</h3>
+          <ul>
+            <li><a href="https://knowledge.workspace.google.com/admin/meet-hardware/known-issues-with-meet-hardware" target="_blank" rel="noopener noreferrer">Google Meet known issues</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </dialog>
   <dialog id="history-dialog" aria-labelledby="history-dialog-title" aria-describedby="history-dialog-name">
     <div class="history-head">
       <h2 id="history-dialog-title">Recent history</h2>
@@ -1859,6 +1938,27 @@
       historyDialog.addEventListener("close", function () {
         var opener = historyDialog._opener;
         historyDialog._opener = null;
+        if (opener && opener.focus) opener.focus();
+      });
+
+      var sourcesDialog = document.getElementById("sources-dialog");
+      var sourcesOpen = document.getElementById("sources-open");
+      sourcesOpen.addEventListener("click", function () {
+        sourcesDialog._opener = sourcesOpen;
+        if (typeof sourcesDialog.showModal === "function") {
+          if (!sourcesDialog.open) sourcesDialog.showModal();
+        } else sourcesDialog.setAttribute("open", "");
+      });
+      document.getElementById("sources-close").addEventListener("click", function () {
+        if (sourcesDialog.close) sourcesDialog.close();
+        else sourcesDialog.removeAttribute("open");
+      });
+      sourcesDialog.addEventListener("click", function (event) {
+        if (event.target === sourcesDialog && sourcesDialog.close) sourcesDialog.close();
+      });
+      sourcesDialog.addEventListener("close", function () {
+        var opener = sourcesDialog._opener;
+        sourcesDialog._opener = null;
         if (opener && opener.focus) opener.focus();
       });
 
