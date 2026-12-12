@@ -57,10 +57,11 @@ It is never written to `data/firmware.json`, to disk, or to the git history.
 
 ## How the daily update works
 
-[`.github/workflows/firmware.yml`](.github/workflows/firmware.yml) runs at
-**06:00 UTC** every day (06:00 in Ireland while GMT is in effect, 07:00
-during Irish Summer Time). GitHub runs a scheduled workflow only from the
-repository’s default branch (`main`).
+[`.github/workflows/firmware.yml`](.github/workflows/firmware.yml) runs
+**every hour, at 17 minutes past** the hour. If nothing except the
+timestamp changed, the previous `generated_at` is kept, so no commit is
+made. GitHub runs a scheduled workflow only from the repository’s
+default branch (`main`).
 
 The job uses Python 3.12, installs `requests` and `beautifulsoup4`, and
 runs `python scripts/scrape.py`. It commits **only** `data/firmware.json`,
@@ -101,7 +102,14 @@ through Jekyll.
 
 The header has **Refresh now**. It asks GitHub to run the Firmware
 monitor workflow on `main`, then waits until that run finishes and loads
-the new snapshot.
+the new snapshot. Loading or reloading the page never asks for a token.
+
+While the page is open it re-reads `data/firmware.json` every 5 minutes,
+and again when the tab becomes visible (at most once every 5 minutes), using a
+cache-busting query and no token. A small “Last checked” line under
+“Last updated” shows when the page last read the file. GitHub Pages
+caches files for about 10 minutes, so a newly committed snapshot can take
+up to about 10 minutes to appear.
 
 The first time you use it on a browser, a dialog asks for a
 [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new):
@@ -110,7 +118,8 @@ The first time you use it on a browser, a dialog asks for a
 - Grant **Actions** read and write permission.
 - Give the token an expiry.
 
-The token is stored only in that browser’s `localStorage`. The page
+The token is stored in that browser’s `localStorage`, with a copy in
+`sessionStorage` in case `localStorage` is unavailable. The page
 sends it to `api.github.com` and nowhere else. It is never written into
 this repository, never shown on the page, and never written to the
 browser console. **Forget token** removes it from this browser.

@@ -182,6 +182,9 @@
       color: #7d8590;
       font-variant-numeric: tabular-nums;
     }
+    .updated.checked {
+      font-size: 12px;
+    }
     .header-actions {
       display: flex;
       flex-wrap: wrap;
@@ -726,6 +729,7 @@
         </div>
       </div>
       <p class="updated" id="updated">Last updated —</p>
+      <p class="updated checked" id="last-checked" hidden></p>
       <p class="refresh-status" id="refresh-status" role="status"></p>
       <p class="refresh-alt"><a href="https://github.com/LSRX100/firmware-monitor/actions/workflows/firmware.yml">Run on GitHub instead</a></p>
     </div>
@@ -1508,21 +1512,45 @@
       var refreshGeneration = 0;
       var pollTimer = null;
 
-      function readToken() {
+      // In-memory copy for this page view, used if the browser blocks storage.
+      var memoryToken = "";
+
+      function storageGet(store, key) {
         try {
-          var value = localStorage.getItem(TOKEN_KEY) || "";
-          return value.trim();
+          return (window[store].getItem(key) || "").trim();
         } catch (err) {
           return "";
         }
       }
 
+      function storageSet(store, key, value) {
+        try {
+          window[store].setItem(key, value);
+          return window[store].getItem(key) === value;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function storageRemove(store, key) {
+        try { window[store].removeItem(key); } catch (err) {}
+      }
+
+      function readToken() {
+        var value = storageGet("localStorage", TOKEN_KEY) || storageGet("sessionStorage", TOKEN_KEY) || memoryToken;
+        // Put a token that only survived in sessionStorage back into localStorage.
+        if (value && !storageGet("localStorage", TOKEN_KEY)) storageSet("localStorage", TOKEN_KEY, value);
+        return value;
+      }
+
+      // Returns true when the token was saved somewhere that survives a page reload.
       function writeToken(value) {
         var trimmed = String(value || "").trim();
-        if (!trimmed) return;
-        try {
-          localStorage.setItem(TOKEN_KEY, trimmed);
-        } catch (err) {}
+        if (!trimmed) return false;
+        memoryToken = trimmed;
+        var kept = storageSet("localStorage", TOKEN_KEY, trimmed);
+        var keptSession = storageSet("sessionStorage", TOKEN_KEY, trimmed);
+        return kept || keptSession;
       }
 
       function stopPoll() {
@@ -1547,7 +1575,9 @@
       function forgetToken() {
         refreshGeneration += 1;
         stopPoll();
-        try { localStorage.removeItem(TOKEN_KEY); } catch (err) {}
+        memoryToken = "";
+        storageRemove("localStorage", TOKEN_KEY);
+        storageRemove("sessionStorage", TOKEN_KEY);
         var input = document.getElementById("token-input");
         if (input) input.value = "";
         syncForgetButtons();
@@ -1765,9 +1795,12 @@
         var value = input.value;
         input.value = "";
         if (!String(value || "").trim()) return;
-        writeToken(value);
+        var kept = writeToken(value);
         value = "";
         syncForgetButtons();
+        if (!kept) {
+          setRefreshStatus("error", "This browser is blocking storage, so the token will only last until the page is reloaded.");
+        }
         startRefresh();
       });
       document.getElementById("token-dialog").addEventListener("close", clearTokenField);
@@ -1812,7 +1845,65 @@
         if (opener && opener.focus) opener.focus();
       });
 
-      load().then(draw).catch(function (err) {
+      // Re-read the published snapshot every 5 minutes, and when the tab
+      // becomes visible again, without reloading the page. No token is used.
+      var AUTO_REFRESH_MS = 5 * 60 * 1000;
+      var VISIBLE_MIN_GAP_MS = 5 * 60 * 1000;
+      var lastCheckedAt = 0;
+      var autoBusy = false;
+
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+      function showLastChecked(failed) {
+        var node = document.getElementById("last-checked");
+        if (!node) return;
+        var now = new Date();
+        var text = "Last checked " + pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+        if (failed) text += " (could not reach the latest snapshot, showing the previous one)";
+        else text += " · checks again every 5 minutes";
+        node.textContent = text;
+        node.hidden = false;
+      }
+
+      function autoRefresh(reason) {
+        if (autoBusy) return;
+        if (reason === "visible" && Date.now() - lastCheckedAt < VISIBLE_MIN_GAP_MS) return;
+        if (refreshBusy) return;
+        autoBusy = true;
+        var bust = "t=" + Date.now();
+        var attempt;
+        if (location.protocol === "file:") {
+          attempt = fetchJson(RAW + (RAW.indexOf("?") === -1 ? "?" : "&") + bust);
+        } else {
+          attempt = fetchJson(localSnapshotUrl(bust)).catch(function () {
+            return fetchJson(RAW + (RAW.indexOf("?") === -1 ? "?" : "&") + bust);
+          });
+        }
+        attempt.then(function (data) {
+          draw(data);
+          lastCheckedAt = Date.now();
+          showLastChecked(false);
+        }).catch(function (err) {
+          console.error(err);
+          lastCheckedAt = Date.now();
+          showLastChecked(true);
+        }).then(function () {
+          autoBusy = false;
+        });
+      }
+
+      setInterval(function () {
+        if (document.visibilityState !== "hidden") autoRefresh("interval");
+      }, AUTO_REFRESH_MS);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") autoRefresh("visible");
+      });
+
+      load().then(function (data) {
+        draw(data);
+        lastCheckedAt = Date.now();
+        showLastChecked(false);
+      }).catch(function (err) {
         console.error(err);
         if (err && err.kind === "render") {
           fail("The snapshot was loaded, but the page could not draw it. Details are in the browser console.");

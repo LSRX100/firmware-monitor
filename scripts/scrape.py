@@ -1044,6 +1044,14 @@ def main() -> int:
     if errors:
         payload["errors"] = errors
 
+    # Keep the previous generated_at when nothing else changed, so the file is
+    # byte-identical and the workflow does not commit a timestamp-only change.
+    if previous:
+        before = {k: v for k, v in previous.items() if k != "generated_at"}
+        after = {k: v for k, v in payload.items() if k != "generated_at"}
+        if before == after and previous.get("generated_at"):
+            payload["generated_at"] = previous["generated_at"]
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
     print(

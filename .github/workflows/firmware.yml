@@ -3,11 +3,15 @@ name: Firmware monitor
 on:
   schedule:
     # GitHub runs this schedule only from the repository's default branch.
-    - cron: "0 6 * * *"   # 06:00 UTC daily
+    - cron: "17 * * * *"     # hourly, at 17 minutes past, away from the top of the hour
   workflow_dispatch: {}    # manual "Run workflow" button
 
 permissions:
   contents: write          # lets the job commit data/firmware.json
+
+concurrency:
+  group: firmware-scrape
+  cancel-in-progress: false
 
 jobs:
   scrape:
