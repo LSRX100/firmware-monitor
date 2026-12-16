@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T18:23:07+00:00",
+  "generated_at": "2026-12-16T17:18:49+00:00",
   "releases": [
     {
       "id": "mtr-windows",
@@ -2439,6 +2439,17 @@
         "status": null,
         "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
         "first_seen": "2026-12-06"
+      },
+      {
+        "id": "3a9eb79da7dff68f",
+        "product": "Teams Rooms on Windows devices",
+        "platform": "Teams Rooms on Windows devices",
+        "title": "Jabra PanaCast 50 camera unavailable in Microsoft Teams Rooms on Windows",
+        "description": "The Jabra PanaCast 50 displays video previews, but cannot be used as a camera in meetings. The camera icon appears grayed out in meeting controls. This issue affects devices configured with Dynamic composition set to Off.",
+        "workaround": "Sign in with an administrator account and open Jabra Direct. Select the PanaCast 50, then open Settings > Camera > Dynamic composition. Select Single-stream or Multi-stream.",
+        "status": null,
+        "source": "https://learn.microsoft.com/en-us/microsoftteams/devices/known-issues",
+        "first_seen": "2026-12-16"
       },
       {
         "id": "2e303c8ed995b5fc",
