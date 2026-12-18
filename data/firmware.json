@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T02:24:17+00:00",
+  "generated_at": "2026-12-18T20:38:34+00:00",
   "releases": [
     {
       "id": "mtr-windows",
@@ -148,17 +148,10 @@
     {
       "id": "mtr-android",
       "name": "Teams Rooms on Android",
-      "version": "1449/1.0.96.2026344105",
-      "released": "2026-11",
+      "version": "1449/1.0.96.2026347503",
+      "released": "2026-12",
       "highlights": [
-        "Change the app display language from the device: Just like with Teams Rooms on Windows, users can now change the Teams app language directly on the Teams Rooms in Android device, without admin intervention. The language reverts to the default language upon device restart. This is useful for multilingual sites and regulated, multi-language deployments.",
-        "Breakout rooms support: Teams Rooms on Android devices can join a breakout room, allowing in-room participants to stay with their group.",
-        "Private chat for organizers and presenters for webinars and structured meetings : When a Teams Rooms on Android is an organizer, co-organizer or presenter in a webinar and structured meeting, you have access to a private chat for event management known as the Event Group. Teams Rooms on Android can switch to view the Event Group chat or Everyone chat (which includes all presenters and attendees).",
-        "PowerPoint Live support for webinars and structured meetings : Participants joining webinars and structured meetings from Teams Rooms on Android can view and interact with PowerPoint Live presentations. This provides greater flexibility and accessibility while keeping room participants aligned with the active presentation.",
-        "Automatic return to the home screen: After a period of inactivity in any out-of-meeting screen, the device now returns to the home screen automatically, so the next person walking into the room always finds a clean, ready state and can see the room calendar.",
-        "Call Quality Feedback surveys: Users can now rate the quality of their calls and meetings and provide additional feedback on calling, video, and screen-sharing experiences to help organizations ensure consistent, high-quality experiences. These results are visible in the Call Quality Dashboard and can be controlled using feedback policies .",
-        "AI-powered notes for in-person meetings with Facilitator : Facilitator captures real-time notes and meeting outcomes during in-person meetings. Simply tap to start taking notes, view them on the front-of-room display or touch board, and enter your name to save them for later access in meeting recap. Learn more .",
-        "Resolved an issue when switching between the built-in camera and an external IP or USB camera did not work as expected mid-call."
+        "Security and reliability fixes."
       ],
       "history": [
         {
@@ -293,13 +286,13 @@
       "full_versions": [
         {
           "platform": "Teams app",
-          "version": "1449/1.0.96.2026344105"
+          "version": "1449/1.0.96.2026347503"
         }
       ],
       "full_versions_note": null,
       "source": "https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-release-note?tabs=Android",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-18"
     },
     {
       "id": "teams-panels",
