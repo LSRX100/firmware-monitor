@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T17:18:49+00:00",
+  "generated_at": "2026-12-18T02:24:17+00:00",
   "releases": [
     {
       "id": "mtr-windows",
@@ -162,6 +162,19 @@
       ],
       "history": [
         {
+          "version": "1449/1.0.96.2026347503",
+          "released": "2026-12",
+          "highlights": [
+            "Security and reliability fixes."
+          ],
+          "full_versions": [
+            {
+              "platform": "Teams app",
+              "version": "1449/1.0.96.2026347503"
+            }
+          ]
+        },
+        {
           "version": "1449/1.0.96.2026344105",
           "released": "2026-11",
           "highlights": [
@@ -273,20 +286,6 @@
             {
               "platform": "Teams Admin Agent",
               "version": "1.0.0.202606082157"
-            }
-          ]
-        },
-        {
-          "version": "1449/1.0.96.2026100103",
-          "released": "2026-05",
-          "highlights": [
-            "Resolved issue:",
-            "Resolved an issue which caused Teams Rooms on Android devices not being able to join Teams webinar. Webinar join experience is now restored."
-          ],
-          "full_versions": [
-            {
-              "platform": "Teams app",
-              "version": "1449/1.0.96.2026100103"
             }
           ]
         }
