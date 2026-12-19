@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T20:38:34+00:00",
+  "generated_at": "2026-12-19T00:33:41+00:00",
   "releases": [
     {
       "id": "mtr-windows",
@@ -899,12 +899,12 @@
     {
       "id": "roommate-changelog-cl8ab1oo",
       "device": "RoomMate",
-      "version": "CollabOS 2.2.C (2.2.151)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/roommate/post/collabos-2-2-c-2-2-151-m5KbuxseUYRPQhJ",
+      "version": "CollabOS 2.3 (2.3.67)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/roommate/post/collabos-2-3-2-3-67-W9lCKOnXx14fICI",
       "device_url": "https://hub.sync.logitech.com/roommate",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "blank-3jdno66z",
@@ -939,132 +939,132 @@
     {
       "id": "meetup-2-52eep2po",
       "device": "MeetUp 2",
-      "version": "CollabOS 2.2.C (2.2.125)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/meetup2/post/collabos-2-2-c-2-2-125-IGPKhxID6c5jCLV",
+      "version": "CollabOS 2.3 (2.3.54)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/meetup2/post/collabos-2-3-2-3-54-IElwuBPNIW2LN0g",
       "device_url": "https://hub.sync.logitech.com/meetup2",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "blank-55zcn345",
       "device": "Tap IP 2",
-      "version": "CollabOS 2.2.C (2.2.114)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/tap-ip-2/post/collabos-2-2-c-2-2-114-iAbZcoFyId7RPDx",
+      "version": "CollabOS 2.3 (2.3.66)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/tap-ip-2/post/collabos-2-3-2-3-66-ZTD02I4mOhul0mn",
       "device_url": "https://hub.sync.logitech.com/tap-ip-2",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "tap-ip-changelog-wej0z8th",
       "device": "Tap IP",
-      "version": "CollabOS 2.2.C (2.2.155)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/tapip/post/collabos-2-2-c-2-2-155-ZStx4iPqRihZh6W",
+      "version": "CollabOS 2.3 (2.3.63)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/tapip/post/collabos-2-3-2-3-63-uOZolvXi2uTh6aA",
       "device_url": "https://hub.sync.logitech.com/tapip",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "blank-jsxv8fhh",
       "device": "Tap Scheduler 2",
-      "version": "CollabOS 2.2.C (2.2.113)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/tap-scheduler-2/post/collabos-2-2-b-2-2-113-caUkoAeQ4OPAvv0",
+      "version": "CollabOS 2.3 (2.3.66)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/tap-scheduler-2/post/collabos-2-3-2-3-66-cNjovZBv8UOMjjL",
       "device_url": "https://hub.sync.logitech.com/tap-scheduler-2",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "tap-scheduler-vroo4o7p",
       "device": "Tap Scheduler",
-      "version": "CollabOS 2.2.C (2.2.155)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/tapscheduler/post/collabos-2-2-c-2-2-155-6753A7te8jAcuRI",
+      "version": "CollabOS 2.3 (2.3.63)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/tapscheduler/post/collabos-2-3-2-3-63-hckGDVyOAfEKToo",
       "device_url": "https://hub.sync.logitech.com/tapscheduler",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "sight-db22k81y",
       "device": "Sight",
-      "version": "CollabOS 2.2.C (2.2.109)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/sight/post/collabos-2-2-c-2-2-109-RL4wbYEdLLlDkyN",
+      "version": "CollabOS 2.3 (2.3.52)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/sight/post/collabos-2-3-2-3-52-Wu07Beccf0GUCit",
       "device_url": "https://hub.sync.logitech.com/sight",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "logi-dock-flex-cn2pw28f",
       "device": "Logi Dock Flex",
-      "version": "CollabOS 2.2.C (2.2.144)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/dockflex/post/collabos-2-2-c-2-2-144-5MW9ch0aYUEib4F",
+      "version": "CollabOS 2.3 (2.3.58)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/dockflex/post/collabos-2-3-2-3-58-3wWld20j2za97Z9",
       "device_url": "https://hub.sync.logitech.com/dockflex",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "lanky-wu27a0s3",
       "device": "Rally Bar 2",
-      "version": "CollabOS 2.2.C (2.2.97)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/rally-bar-2/post/collabos-2-2-c-2-2-97-lYHAO66AnmIueqW",
+      "version": "CollabOS 2.3 (2.3.69)",
+      "released": "2026-12-02",
+      "notes_url": "https://hub.sync.logitech.com/rally-bar-2/post/collabos-2-3-2-3-69-Yt9LXlVbduZ2aBb",
       "device_url": "https://hub.sync.logitech.com/rally-bar-2",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "support-test-compatibility-table-x1senj3g",
       "device": "Rally Bar",
-      "version": "CollabOS 2.2.C (2.2.189)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/rallybar/post/collabos-2-2-c-2-2-189-cJGIulZEPufuOA8",
+      "version": "CollabOS 2.3 (2.3.82)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/rallybar/post/collabos-2-3-2-3-82-NF1ePsOCl8sorDB",
       "device_url": "https://hub.sync.logitech.com/Rally-Bar",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "rally-bar-mini-bixc5tnk",
       "device": "Rally Bar Mini",
-      "version": "CollabOS 2.2.C (2.2.189)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/rallybar/post/collabos-2-2-c-2-2-189-cJGIulZEPufuOA8",
+      "version": "CollabOS 2.3 (2.3.82)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/rallybar/post/collabos-2-3-2-3-82-NF1ePsOCl8sorDB",
       "device_url": "https://hub.sync.logitech.com/rallybarmini",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "rally-bar-huddle-ri7oxz75",
       "device": "Rally Bar Huddle",
-      "version": "CollabOS 2.2.C (2.2.136)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/rallybarhuddle/post/collabos-2-2-c-2-2-136-C61hzyRbUll6F3K",
+      "version": "CollabOS 2.3 (2.3.59)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/rallybarhuddle/post/collabos-2-3-2-3-59-qLjAHHbp9CttoU8",
       "device_url": "https://hub.sync.logitech.com/rallybarhuddle",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "rally-bar-no-radio-7t5v0s9x",
       "device": "Rally Bar No-Radio",
-      "version": "CollabOS 2.2.C (2.2.189)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/rally-bar-no-radio/post/collabos-2-2-c-2-2-189-tLftQNJoEa5REYP",
+      "version": "CollabOS 2.3 (2.3.82)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/rally-bar-no-radio/post/collabos-2-3-2-3-82-0MOhc7BJeeVlGUr",
       "device_url": "https://hub.sync.logitech.com/rally-bar-no-radio",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     },
     {
       "id": "rally-board-65-xpxkoqjq",
       "device": "Rally Board 65",
-      "version": "CollabOS 2.2.C (2.2.155)",
-      "released": "2026-12-01",
-      "notes_url": "https://hub.sync.logitech.com/rallyboard65/post/collabos-2-2-c-2-2-155-Vukl6hOnb6c39VN",
+      "version": "CollabOS 2.3 (2.3.64)",
+      "released": "2026-12-18",
+      "notes_url": "https://hub.sync.logitech.com/rallyboard65/post/collabos-2-3-2-3-64-srfwwdPJiRDOaWV",
       "device_url": "https://hub.sync.logitech.com/rallyboard65",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-19"
     }
   ],
   "known_issues": {
