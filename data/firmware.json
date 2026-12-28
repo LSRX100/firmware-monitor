@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T17:42:17+00:00",
+  "generated_at": "2026-12-28T19:13:08+00:00",
   "releases": [
     {
       "id": "mtr-windows",
@@ -426,14 +426,80 @@
     {
       "id": "zoom-rooms",
       "name": "Zoom Rooms",
-      "version": "7.2.6",
-      "released": "2026-11-30",
+      "version": "7.3.0",
+      "released": "2026-12-28",
       "highlights": [
-        "Platform builds: Windows 7.2.6 (8765), macOS 7.2.6 (14749), Appliances 7.2.6 (11299), iPad 7.2.6 (6248), iPad Controller 7.2.6 (6248), Android Controller 7.2.6 (5859), Windows Attached Controller 7.2.6 (8765), Custom AV Controller 7.2.6 (1461), Zoom for Google Beam 7.2.6 (1565)",
-        "Minor bug fixes (Windows / macOS / iOS / iPad / Appliances / iPad Controller / iOS Controller / Web Controller / Android Controller / Windows Attached Controller / Zoom for Google Beam)",
-        "Security enhancements (iPad)"
+        "Platform builds: Windows 7.3.0 (8987), macOS 7.3.0 (15064), Appliances 7.3.0 (6017), iPad 7.3.0 (6541), iPad Controller 7.3.0 (6541), Android Controller 7.3.0 (6017), Windows Attached Controller 7.3.0 (8987), Web Controller 7.3.0 (3128), Custom AV Controller 7.3.0 (868), Zoom for Google Beam 7.3.0 (1728)",
+        "New or enhanced feature (Zoom Rooms utilization insight dashboard)",
+        "New or enhanced feature (Fixed framing option for Intelligent Director on center camera)",
+        "New or enhanced feature (Enhancements to Zoom Rooms Controller for Zoom Contact Center call flow navigation)",
+        "New or enhanced feature (Enhancements to Zoom Contact Center configuration at account and group level)",
+        "New or enhanced feature (Enhancements to webinar chat with reactions and threaded replies)",
+        "New or enhanced feature (Enhancements to role-based permissions for room management)",
+        "New or enhanced feature (Enhancements to contact center session handling in standard mode)",
+        "New or enhanced feature (Enhancements to auto-host assignment on join)",
+        "New or enhanced feature (Enhancements to AI notifications for My Notes)"
       ],
       "history": [
+        {
+          "version": "7.3.0",
+          "released": "2026-12-28",
+          "highlights": [
+            "Platform builds: Windows 7.3.0 (8987), macOS 7.3.0 (15064), Appliances 7.3.0 (6017), iPad 7.3.0 (6541), iPad Controller 7.3.0 (6541), Android Controller 7.3.0 (6017), Windows Attached Controller 7.3.0 (8987), Web Controller 7.3.0 (3128), Custom AV Controller 7.3.0 (868), Zoom for Google Beam 7.3.0 (1728)",
+            "New or enhanced feature (Zoom Rooms utilization insight dashboard)",
+            "New or enhanced feature (Fixed framing option for Intelligent Director on center camera)",
+            "New or enhanced feature (Enhancements to Zoom Rooms Controller for Zoom Contact Center call flow navigation)",
+            "New or enhanced feature (Enhancements to Zoom Contact Center configuration at account and group level)",
+            "New or enhanced feature (Enhancements to webinar chat with reactions and threaded replies)",
+            "New or enhanced feature (Enhancements to role-based permissions for room management)",
+            "New or enhanced feature (Enhancements to contact center session handling in standard mode)",
+            "New or enhanced feature (Enhancements to auto-host assignment on join)",
+            "New or enhanced feature (Enhancements to AI notifications for My Notes)"
+          ],
+          "full_versions": [
+            {
+              "platform": "Windows",
+              "version": "7.3.0 (8987)"
+            },
+            {
+              "platform": "macOS",
+              "version": "7.3.0 (15064)"
+            },
+            {
+              "platform": "Appliances",
+              "version": "7.3.0 (6017)"
+            },
+            {
+              "platform": "iPad*",
+              "version": "7.3.0 (6541)"
+            },
+            {
+              "platform": "iPad Controller*",
+              "version": "7.3.0 (6541)"
+            },
+            {
+              "platform": "Android Controller*",
+              "version": "7.3.0 (6017)"
+            },
+            {
+              "platform": "Windows Attached Controller",
+              "version": "7.3.0 (8987)"
+            },
+            {
+              "platform": "Web Controller",
+              "version": "7.3.0 (3128)"
+            },
+            {
+              "platform": "Custom AV Controller",
+              "version": "7.3.0 (868)"
+            },
+            {
+              "platform": "Zoom for Google Beam",
+              "version": "7.3.0 (1728)"
+            }
+          ],
+          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
+        },
         {
           "version": "7.2.6",
           "released": "2026-11-30",
@@ -788,101 +854,54 @@
             }
           ],
           "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
-        },
-        {
-          "version": "7.0.6",
-          "released": "2026-05-31",
-          "highlights": [
-            "Platform builds: iPad Controller 7.0.6(5401), Android Controller 7.0.6( 5130 )",
-            "Resolved an issue where some users received an error when trying to complete an instant booking on a scheduling display (Android Controller)"
-          ],
-          "full_versions": [
-            {
-              "platform": "Windows",
-              "version": "--"
-            },
-            {
-              "platform": "macOS",
-              "version": "--"
-            },
-            {
-              "platform": "Appliances",
-              "version": "--"
-            },
-            {
-              "platform": "iPad*",
-              "version": "--"
-            },
-            {
-              "platform": "iPad Controller*",
-              "version": "7.0.6(5401)"
-            },
-            {
-              "platform": "Android Controller*",
-              "version": "7.0.6( 5130 )"
-            },
-            {
-              "platform": "Windows Attached Controller",
-              "version": "--"
-            },
-            {
-              "platform": "Web Controller",
-              "version": "--"
-            },
-            {
-              "platform": "Custom AV Controller",
-              "version": "--"
-            }
-          ],
-          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
         }
       ],
       "full_versions": [
         {
           "platform": "Windows",
-          "version": "7.2.6 (8765)"
+          "version": "7.3.0 (8987)"
         },
         {
           "platform": "macOS",
-          "version": "7.2.6 (14749)"
+          "version": "7.3.0 (15064)"
         },
         {
           "platform": "Appliances",
-          "version": "7.2.6 (11299)"
+          "version": "7.3.0 (6017)"
         },
         {
           "platform": "iPad*",
-          "version": "7.2.6 (6248)"
+          "version": "7.3.0 (6541)"
         },
         {
           "platform": "iPad Controller*",
-          "version": "7.2.6 (6248)"
+          "version": "7.3.0 (6541)"
         },
         {
           "platform": "Android Controller*",
-          "version": "7.2.6 (5859)"
+          "version": "7.3.0 (6017)"
         },
         {
           "platform": "Windows Attached Controller",
-          "version": "7.2.6 (8765)"
+          "version": "7.3.0 (8987)"
         },
         {
           "platform": "Web Controller",
-          "version": "--"
+          "version": "7.3.0 (3128)"
         },
         {
           "platform": "Custom AV Controller",
-          "version": "7.2.6 (1461)"
+          "version": "7.3.0 (868)"
         },
         {
           "platform": "Zoom for Google Beam",
-          "version": "7.2.6 (1565)"
+          "version": "7.3.0 (1728)"
         }
       ],
       "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download.",
       "source": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0063542",
       "error": null,
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-28"
     }
   ],
   "collabos": [
