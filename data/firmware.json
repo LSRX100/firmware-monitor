@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T19:13:08+00:00",
+  "generated_at": "2026-12-31T18:50:04+00:00",
   "releases": [
     {
       "id": "mtr-windows",
@@ -501,6 +501,57 @@
           "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
         },
         {
+          "version": "7.2.7",
+          "released": "2026-12-13",
+          "highlights": [
+            "Platform builds: Windows 7.2.7 (8877), macOS 7.2.7 (14907), Appliances 7.2.7 (11411), iPad 7.2.7 (6356)",
+            "Minor bug fixes (Windows / macOS / iPad / Android)"
+          ],
+          "full_versions": [
+            {
+              "platform": "Windows",
+              "version": "7.2.7 (8877)"
+            },
+            {
+              "platform": "macOS",
+              "version": "7.2.7 (14907)"
+            },
+            {
+              "platform": "Appliances",
+              "version": "7.2.7 (11411)"
+            },
+            {
+              "platform": "iPad*",
+              "version": "7.2.7 (6356)"
+            },
+            {
+              "platform": "iPad Controller*",
+              "version": "--"
+            },
+            {
+              "platform": "Android Controller*",
+              "version": "--"
+            },
+            {
+              "platform": "Windows Attached Controller",
+              "version": "--"
+            },
+            {
+              "platform": "Web Controller",
+              "version": "--"
+            },
+            {
+              "platform": "Custom AV Controller",
+              "version": "--"
+            },
+            {
+              "platform": "Zoom for Google Beam",
+              "version": "--"
+            }
+          ],
+          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
+        },
+        {
           "version": "7.2.6",
           "released": "2026-11-30",
           "highlights": [
@@ -801,56 +852,6 @@
             {
               "platform": "Zoom for Google Beam",
               "version": "7.1.5 (1003)"
-            }
-          ],
-          "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
-        },
-        {
-          "version": "7.1.0",
-          "released": "2026-06-29",
-          "highlights": [
-            "Platform builds: Windows 7.1.0 (7866), macOS 7.1.0 (13088), Appliances 7.1.0 (10129), iPad 7.1.0 (5546), iPad Controller 7.1.0 (5546), Android Controller 7.1.0 (5267), Windows Attached Controller 7.1.0 (7866), Web Controller 7.1.0 (2945), Custom AV Controller 7.1.0 (523)",
-            "New or enhanced feature (Zoom Rooms multi-share with content spotlight support)",
-            "New or enhanced feature (Zoom Rooms QR code for dual-purpose use)",
-            "New or enhanced feature (Zoom in and out on shared content in a Zoom Room)",
-            "New or enhanced feature (Zoom AI notice reporting)"
-          ],
-          "full_versions": [
-            {
-              "platform": "Windows",
-              "version": "7.1.0 (7866)"
-            },
-            {
-              "platform": "macOS",
-              "version": "7.1.0 (13088)"
-            },
-            {
-              "platform": "Appliances",
-              "version": "7.1.0 (10129)"
-            },
-            {
-              "platform": "iPad*",
-              "version": "7.1.0 (5546)"
-            },
-            {
-              "platform": "iPad Controller*",
-              "version": "7.1.0 (5546)"
-            },
-            {
-              "platform": "Android Controller*",
-              "version": "7.1.0 (5267)"
-            },
-            {
-              "platform": "Windows Attached Controller",
-              "version": "7.1.0 (7866)"
-            },
-            {
-              "platform": "Web Controller",
-              "version": "7.1.0 (2945)"
-            },
-            {
-              "platform": "Custom AV Controller",
-              "version": "7.1.0 (523)"
             }
           ],
           "full_versions_note": "*The mobile releases require additional approval from their respective app stores and may take a few additional days to be available for download."
